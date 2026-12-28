@@ -18,150 +18,67 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:var(--ink);
- background:#fff;
-}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#fff}
 header{
- background:var(--navy);
- color:#fff;
- padding:16px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
+ background:var(--navy);color:#fff;padding:16px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap
 }
-.brand{
- font-size:23px;
- font-weight:900;
- letter-spacing:1px;
-}
-.tag{
- font-size:12px;
- color:#e8dfcf;
- margin-top:5px;
-}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.tag{font-size:12px;color:#e8dfcf;margin-top:5px}
 button,.btn{
- border:0;
- border-radius:8px;
- padding:12px 17px;
- font-weight:700;
- cursor:pointer;
- text-decoration:none;
- display:inline-block;
+ border:0;border-radius:8px;padding:12px 17px;
+ font-weight:700;cursor:pointer;text-decoration:none;display:inline-block
 }
 .lang{background:white;color:var(--navy)}
 .hero{
  background:linear-gradient(120deg,#142846,#395777);
- color:white;
- text-align:center;
- padding:65px 6%;
+ color:white;text-align:center;padding:65px 6%
 }
-.hero h1{
- font-size:clamp(30px,5vw,48px);
- margin:0 0 15px;
- line-height:1.2;
-}
-.hero p{
- font-size:16px;
- line-height:1.7;
- color:#e8edf5;
- max-width:650px;
- margin:0 auto 18px;
-}
-.gold{
- background:var(--gold);
- color:var(--navy);
- margin-top:12px;
-}
-.section{
- padding:40px 5%;
- max-width:1150px;
- margin:auto;
-}
-.section h2{
- color:var(--navy);
- margin:0 0 9px;
- font-size:25px;
-}
-.sub{
- color:var(--muted);
- margin:0 0 24px;
- line-height:1.6;
-}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px;line-height:1.2}
+.hero p{font-size:16px;line-height:1.7;color:#e8edf5;max-width:650px;margin:0 auto 18px}
+.gold{background:var(--gold);color:var(--navy);margin-top:12px}
+.section{padding:40px 5%;max-width:1150px;margin:auto}
+.section h2{color:var(--navy);margin:0 0 9px;font-size:25px}
+.sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
+
 .categories{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
 }
 .cat{
- background:var(--cream);
- padding:20px 8px;
- border-radius:12px;
- text-align:center;
- font-weight:700;
- color:var(--navy);
- border:1px solid #eee9df;
+ background:var(--cream);padding:17px 8px;border-radius:12px;
+ text-align:center;font-weight:700;color:var(--navy);
+ border:1px solid #eee9df;text-decoration:none;
 }
 .cat span{display:block;margin-top:7px}
+.cat:active{background:#eee4cf}
+
 .products{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:15px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
 }
 .card{
- border:1px solid #e7e7e7;
- border-radius:14px;
- overflow:hidden;
- background:#fff;
- min-width:0;
- box-shadow:0 3px 12px rgba(0,0,0,.05);
+ border:1px solid #e7e7e7;border-radius:14px;overflow:hidden;
+ background:#fff;min-width:0;box-shadow:0 3px 12px rgba(0,0,0,.05)
 }
 .card img{
- width:100%;
- height:145px;
- object-fit:contain;
- display:block;
- background:#fafafa;
- padding:8px;
+ width:100%;height:145px;object-fit:contain;display:block;
+ background:#fafafa;padding:8px
 }
 .cardbody{padding:13px}
 .cardbody b{color:var(--navy);font-size:15px}
-.price{
- font-weight:900;
- color:var(--navy);
- font-size:19px;
- margin:9px 0 12px;
-}
+.price{font-weight:900;color:var(--navy);font-size:19px;margin:9px 0 12px}
 .order{
- display:block;
- background:#16834a;
- color:white;
- width:100%;
- text-align:center;
- padding:11px;
- border-radius:8px;
- text-decoration:none;
- font-size:14px;
- font-weight:700;
+ display:block;background:#16834a;color:white;width:100%;
+ text-align:center;padding:11px;border-radius:8px;text-decoration:none;
+ font-size:14px;font-weight:700
 }
 .note{
- background:#fff8e8;
- border-left:4px solid var(--gold);
- padding:15px;
- border-radius:8px;
- font-size:14px;
- line-height:1.7;
+ background:#fff8e8;border-left:4px solid var(--gold);
+ padding:15px;border-radius:8px;font-size:14px;line-height:1.7
 }
 footer{
- background:var(--navy);
- color:#fff;
- padding:30px 5%;
- text-align:center;
- line-height:2;
+ background:var(--navy);color:#fff;padding:30px 5%;
+ text-align:center;line-height:2
 }
 .small{font-size:13px;color:#dce3ed}
 @media(max-width:520px){
@@ -169,7 +86,6 @@ footer{
  .brand{font-size:20px}
  .hero{padding:48px 5%}
  .section{padding:30px 5%}
- .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
  .products{gap:10px}
  .card img{height:125px}
  .cardbody{padding:10px}
@@ -190,60 +106,60 @@ footer{
 
 <section class="hero">
  <h1 data-en="Walk with Style. Step with Comfort." data-kn="ಸ್ಟೈಲ್‌ನೊಂದಿಗೆ ನಡೆಯಿರಿ. ಆರಾಮವನ್ನು ಅನುಭವಿಸಿ.">Walk with Style. Step with Comfort.</h1>
- <p data-en="Discover footwear for men, women and kids. Find your perfect pair at Ravi Footwear, Hangal." data-kn="ಪುರುಷರು, ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳಿಗೆ ಪಾದರಕ್ಷೆಗಳನ್ನು ನಮ್ಮಲ್ಲಿ ಕಂಡುಕೊಳ್ಳಿ.">Discover footwear for men, women and kids. Find your perfect pair at Ravi Footwear, Hangal.</p>
+ <p data-en="Discover beautiful slippers for men, women and kids at Ravi Footwear, Hangal." data-kn="ರವಿ ಫುಟ್‌ವೇರ್ ಹಾನಗಲ್‌ನಲ್ಲಿ ಪುರುಷರು, ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳಿಗಾಗಿ ಸುಂದರವಾದ ಚಪ್ಪಲಿಗಳನ್ನು ನೋಡಿ.">Discover beautiful slippers for men, women and kids at Ravi Footwear, Hangal.</p>
  <a class="btn gold" href="#products" data-en="Explore Collection ↓" data-kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ ↓">Explore Collection ↓</a>
 </section>
 
 <section class="section">
  <h2 data-en="Shop by Category" data-kn="ವಿಭಾಗಗಳ ಪ್ರಕಾರ ಖರೀದಿಸಿ">Shop by Category</h2>
- <p class="sub" data-en="The right footwear for every step." data-kn="ಪ್ರತಿ ಹೆಜ್ಜೆಗೂ ಸೂಕ್ತವಾದ ಪಾದರಕ್ಷೆಗಳು.">The right footwear for every step.</p>
+ <p class="sub" data-en="Choose the slippers you are looking for." data-kn="ನಿಮಗೆ ಬೇಕಾದ ಚಪ್ಪಲಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.">Choose the slippers you are looking for.</p>
 
  <div class="categories">
-  <div class="cat">👞<span data-en="Men" data-kn="ಪುರುಷರು">Men</span></div>
-  <div class="cat">👡<span data-en="Women" data-kn="ಮಹಿಳೆಯರು">Women</span></div>
-  <div class="cat">🩴<span data-en="Slippers" data-kn="ಚಪ್ಪಲಿಗಳು">Slippers</span></div>
-  <div class="cat">👟<span data-en="Kids" data-kn="ಮಕ್ಕಳು">Kids</span></div>
+  <a class="cat" href="#men">👞<span data-en="Men's Slippers" data-kn="ಪುರುಷರ ಚಪ್ಪಲಿಗಳು">Men's Slippers</span></a>
+  <a class="cat" href="#women">👡<span data-en="Women's Slippers" data-kn="ಮಹಿಳೆಯರ ಚಪ್ಪಲಿಗಳು">Women's Slippers</span></a>
+  <a class="cat" href="#kids">👟<span data-en="Kids' Slippers" data-kn="ಮಕ್ಕಳ ಚಪ್ಪಲಿಗಳು">Kids' Slippers</span></a>
+  <a class="cat" href="#daily">🩴<span data-en="Daily-use Slippers" data-kn="ದೈನಂದಿನ ಚಪ್ಪಲಿಗಳು">Daily-use Slippers</span></a>
  </div>
 </section>
 
 <section class="section" id="products">
- <h2 data-en="Featured Collection" data-kn="ವಿಶೇಷ ಉತ್ಪನ್ನಗಳು">Featured Collection</h2>
- <p class="sub" data-en="Explore our footwear collection." data-kn="ನಮ್ಮ ಪಾದರಕ್ಷೆಗಳ ಸಂಗ್ರಹವನ್ನು ನೋಡಿ.">Explore our footwear collection.</p>
+ <h2 data-en="Our Slippers Collection" data-kn="ನಮ್ಮ ಚಪ್ಪಲಿಗಳ ಸಂಗ್ರಹ">Our Slippers Collection</h2>
+ <p class="sub" data-en="Choose your favourite pair and order through WhatsApp." data-kn="ನಿಮ್ಮ ಇಷ್ಟದ ಚಪ್ಪಲಿಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.">Choose your favourite pair and order through WhatsApp.</p>
 
  <div class="products">
-  <article class="card">
-   <img src="product-1.jpg" alt="Footwear 1">
+  <article class="card" id="men">
+   <img src="product-1.jpg" alt="Men's Slippers">
    <div class="cardbody">
-    <b>Footwear 1</b>
+    <b data-en="Men's Slippers" data-kn="ಪುರುಷರ ಚಪ್ಪಲಿಗಳು">Men's Slippers</b>
     <div class="price">₹249</div>
-    <a class="order" href="https://wa.me/919108652610?text=Hello%20Ravi%20Footwear%2C%20I%20am%20interested%20in%20Footwear%201." target="_blank">Order on WhatsApp</a>
+    <a class="order" href="https://wa.me/919108652610?text=I%20want%20Mens%20Slippers" target="_blank" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a>
    </div>
   </article>
 
-  <article class="card">
-   <img src="product-2.jpg" alt="Footwear 2">
+  <article class="card" id="women">
+   <img src="product-2.jpg" alt="Women's Slippers">
    <div class="cardbody">
-    <b>Footwear 2</b>
+    <b data-en="Women's Slippers" data-kn="ಮಹಿಳೆಯರ ಚಪ್ಪಲಿಗಳು">Women's Slippers</b>
     <div class="price">₹280</div>
-    <a class="order" href="https://wa.me/919108652610?text=Hello%20Ravi%20Footwear%2C%20I%20am%20interested%20in%20Footwear%202." target="_blank">Order on WhatsApp</a>
+    <a class="order" href="https://wa.me/919108652610?text=I%20want%20Womens%20Slippers" target="_blank" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a>
    </div>
   </article>
 
-  <article class="card">
-   <img src="product-3.jpg" alt="Footwear 3">
+  <article class="card" id="kids">
+   <img src="product-3.jpg" alt="Kids' Slippers">
    <div class="cardbody">
-    <b>Footwear 3</b>
+    <b data-en="Kids' Slippers" data-kn="ಮಕ್ಕಳ ಚಪ್ಪಲಿಗಳು">Kids' Slippers</b>
     <div class="price">₹320</div>
-    <a class="order" href="https://wa.me/919108652610?text=Hello%20Ravi%20Footwear%2C%20I%20am%20interested%20in%20Footwear%203." target="_blank">Order on WhatsApp</a>
+    <a class="order" href="https://wa.me/919108652610?text=I%20want%20Kids%20Slippers" target="_blank" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a>
    </div>
   </article>
 
-  <article class="card">
-   <img src="product-4.jpg" alt="Footwear 4">
+  <article class="card" id="daily">
+   <img src="product-4.jpg" alt="Daily-use Slippers">
    <div class="cardbody">
-    <b>Footwear 4</b>
+    <b data-en="Daily-use Slippers" data-kn="ದೈನಂದಿನ ಚಪ್ಪಲಿಗಳು">Daily-use Slippers</b>
     <div class="price">₹230</div>
-    <a class="order" href="https://wa.me/919108652610?text=Hello%20Ravi%20Footwear%2C%20I%20am%20interested%20in%20Footwear%204." target="_blank">Order on WhatsApp</a>
+    <a class="order" href="https://wa.me/919108652610?text=I%20want%20Daily%20use%20Slippers" target="_blank" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a>
    </div>
   </article>
  </div>
