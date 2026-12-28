@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravi Footwear | Hangal</title>
+<style>
+:root{--navy:#172d50;--gold:#e5b85c;--cream:#f7f5f0;--ink:#202633}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}.tag{font-size:12px;color:#e8dfcf;margin-top:4px}
+button,.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.lang{background:#fff;color:var(--navy)}.hero{background:linear-gradient(120deg,#172d50,#304d73);color:#fff;padding:58px 6%;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{font-size:17px;line-height:1.5;color:#e8edf5}
+.gold{background:var(--gold);color:#172d50;margin-top:12px}.section{padding:34px 5%;max-width:1150px;margin:auto}
+.section h2{color:var(--navy);margin:0 0 8px}.sub{color:#687080;margin:0 0 22px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cat{background:var(--cream);padding:20px;border-radius:12px;text-align:center;font-weight:700;color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{border:1px solid #e5e7eb;border-radius:13px;overflow:hidden;background:#fff}
+.photo{height:150px;background:#f0eee8;display:flex;align-items:center;justify-content:center;color:#7c8290;font-size:14px}
+.cardbody{padding:15px}.price{font-weight:800;color:var(--navy);font-size:18px;margin:9px 0}
+.order{background:#16834a;color:white;width:100%;text-align:center}
+.note{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:7px;font-size:14px}
+footer{background:var(--navy);color:#fff;padding:28px 5%;text-align:center;line-height:1.8}
+.small{font-size:13px;color:#dce3ed}
+@media(max-width:520px){header{padding:15px 4%}.hero{padding:42px 5%}.section{padding:28px 5%}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">👟 RAVI FOOTWEAR</div><div class="tag" data-en="Hangal • Haveri • Karnataka" data-kn="ಹಾನಗಲ್ • ಹಾವೇರಿ • ಕರ್ನಾಟಕ">Hangal • Haveri • Karnataka</div></div>
+ <button class="lang" onclick="toggleLang()">ಕನ್ನಡ / English</button>
+</header>
+<section class="hero">
+ <h1 data-en="Step into comfort & style" data-kn="ಆರಾಮ ಮತ್ತು ಸ್ಟೈಲ್‌ನೊಂದಿಗೆ ನಡೆಯಿರಿ">Step into comfort & style</h1>
+ <p data-en="Footwear for men, women and kids. Visit our shop in Hangal or order through WhatsApp." data-kn="ಪುರುಷರು, ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳಿಗೆ ಪಾದರಕ್ಷೆಗಳು. ಹಾನಗಲ್‌ನಲ್ಲಿರುವ ನಮ್ಮ ಅಂಗಡಿಗೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.">Footwear for men, women and kids. Visit our shop in Hangal or order through WhatsApp.</p>
+ <a class="btn gold" href="#products" data-en="Explore collection" data-kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ">Explore collection</a>
+</section>
+<section class="section">
+ <h2 data-en="Shop by category" data-kn="ವಿಭಾಗಗಳ ಪ್ರಕಾರ ಖರೀದಿಸಿ">Shop by category</h2>
+ <p class="sub" data-en="Find the right pair for every day." data-kn="ಪ್ರತಿದಿನಕ್ಕೂ ಸೂಕ್ತವಾದ ಪಾದರಕ್ಷೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.">Find the right pair for every day.</p>
+ <div class="categories">
+  <div class="cat">👞 <span data-en="Men" data-kn="ಪುರುಷರು">Men</span></div>
+  <div class="cat">👡 <span data-en="Women" data-kn="ಮಹಿಳೆಯರು">Women</span></div>
+  <div class="cat">🩴 <span data-en="Slippers" data-kn="ಚಪ್ಪಲಿಗಳು">Slippers</span></div>
+  <div class="cat">👟 <span data-en="Kids" data-kn="ಮಕ್ಕಳು">Kids</span></div>
+ </div>
+</section>
+<section class="section" id="products">
+ <h2 data-en="Featured products" data-kn="ವಿಶೇಷ ಉತ್ಪನ್ನಗಳು">Featured products</h2>
+ <p class="sub" data-en="Replace these sample items with your actual shop photos, sizes and prices." data-kn="ಈ ಮಾದರಿ ಉತ್ಪನ್ನಗಳ ಬದಲು ನಿಮ್ಮ ಅಂಗಡಿಯ ನಿಜವಾದ ಫೋಟೋಗಳು, ಅಳತೆಗಳು ಮತ್ತು ಬೆಲೆಗಳನ್ನು ಸೇರಿಸಿ.">Replace these sample items with your actual shop photos, sizes and prices.</p>
+ <div class="products">
+  <article class="card"><div class="photo">Add product photo 1</div><div class="cardbody"><b data-en="Men's casual slippers" data-kn="ಪುರುಷರ ಕ್ಯಾಶುಯಲ್ ಚಪ್ಪಲಿ">Men's casual slippers</b><div class="price">₹___</div><a class="btn order" href="#" onclick="order('Men’s casual slippers');return false" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a></div></article>
+  <article class="card"><div class="photo">Add product photo 2</div><div class="cardbody"><b data-en="Women's sandals" data-kn="ಮಹಿಳೆಯರ ಸ್ಯಾಂಡಲ್">Women's sandals</b><div class="price">₹___</div><a class="btn order" href="#" onclick="order('Women’s sandals');return false" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a></div></article>
+  <article class="card"><div class="photo">Add product photo 3</div><div class="cardbody"><b data-en="Daily-use slippers" data-kn="ದೈನಂದಿನ ಬಳಕೆಯ ಚಪ್ಪಲಿ">Daily-use slippers</b><div class="price">₹___</div><a class="btn order" href="#" onclick="order('Daily-use slippers');return false" data-en="Order on WhatsApp" data-kn="WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ">Order on WhatsApp</a></div></article>
+ </div>
+</section>
+<section class="section">
+ <div class="note" data-en="To order: choose a product and message us on WhatsApp. Please confirm size, colour, availability and final price with the shop." data-kn="ಆರ್ಡರ್ ಮಾಡಲು: ಉತ್ಪನ್ನವನ್ನು ಆಯ್ಕೆಮಾಡಿ WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಅಳತೆ, ಬಣ್ಣ, ಲಭ್ಯತೆ ಮತ್ತು ಅಂತಿಮ ಬೆಲೆಯನ್ನು ಅಂಗಡಿಯೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.">To order: choose a product and message us on WhatsApp. Please confirm size, colour, availability and final price with the shop.</div>
+</section>
+<footer>
+ <b>RAVI FOOTWEAR</b><br>
+ <span data-en="Hangal, Haveri, Karnataka" data-kn="ಹಾನಗಲ್, ಹಾವೇರಿ, ಕರ್ನಾಟಕ">Hangal, Haveri, Karnataka</span><br>
+ <span data-en="Phone / WhatsApp: +91 9108652610" data-kn="ಫೋನ್ / WhatsApp: +91 9108652610">Phone / WhatsApp: +91 9108652610</span>
+ <div class="small" data-en="Shop timings: Add opening hours" data-kn="ಅಂಗಡಿ ಸಮಯ: ತೆರೆಯುವ ಸಮಯವನ್ನು ಸೇರಿಸಿ">Shop timings: Add opening hours</div>
+</footer>
+<script>
+let lang='en';
+function toggleLang(){lang=lang==='en'?'kn':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);}
+function order(product){
+ const phone='919108652610'; // Ravi Footwear WhatsApp number, including India country code.
+ const message=encodeURIComponent('Hello Ravi Footwear, I am interested in: '+product+'. Please share sizes, colours and availability.');
+ if(phone.includes('X')){alert('Please add your shop WhatsApp number in the website file before using orders.');return;}
+ window.open('https://wa.me/'+phone+'?text='+message,'_blank');
+}
+</script>
+</body></html>
