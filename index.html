@@ -4,269 +4,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142846">
 <title>Ravi Footwear | Hangal</title>
 
 <style>
 :root {
-  --navy: #142846;
-  --blue: #263f62;
-  --gold: #d6a84f;
-  --light: #f5f6f8;
-  --white: #fff;
+  --navy:#142846;
+  --blue:#263f62;
+  --gold:#d6a84f;
+  --light:#f5f6f8;
+  --white:#fff;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: #222;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#222;
 }
 
 header {
-  background: var(--navy);
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 .logo {
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size:24px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
-.logo span {
-  color: var(--gold);
-}
+.logo span {color:var(--gold);}
 
 header p {
-  font-size: 12px;
-  color: #ddd;
-  margin-top: 5px;
+  font-size:12px;
+  color:#ddd;
+  margin-top:5px;
 }
 
-.cart {
-  font-size: 14px;
-  color: white;
-}
+.cart {font-size:14px;}
 
 .hero {
-  background: linear-gradient(90deg, #142846, #344f70);
-  color: white;
-  text-align: center;
-  padding: 55px 15px;
+  background:linear-gradient(90deg,#142846,#344f70);
+  color:white;
+  text-align:center;
+  padding:55px 15px;
 }
 
 .hero h1 {
-  font-size: 32px;
-  margin-bottom: 12px;
+  font-size:32px;
+  margin-bottom:12px;
 }
 
-.hero p {
-  color: #e3e8ef;
-  font-size: 15px;
-}
+.hero p {color:#e3e8ef;font-size:15px;}
 
 .hero button {
-  margin-top: 22px;
-  background: var(--gold);
-  border: none;
-  padding: 13px 27px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
+  margin-top:22px;
+  background:var(--gold);
+  border:none;
+  padding:13px 27px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 .container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 30px 15px;
+  max-width:1200px;
+  margin:auto;
+  padding:30px 15px;
 }
 
 .heading {
-  text-align: center;
-  margin-bottom: 25px;
+  text-align:center;
+  margin-bottom:25px;
 }
 
 .heading h2 {
-  color: var(--navy);
-  font-size: 25px;
+  color:var(--navy);
+  font-size:25px;
 }
 
 .heading p {
-  color: #777;
-  font-size: 13px;
-  margin-top: 7px;
+  color:#777;
+  font-size:13px;
+  margin-top:7px;
 }
 
 .categories {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
 }
 
 .category {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: 0 3px 12px #00000010;
-  transition: .2s;
-  border: 2px solid transparent;
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 3px 12px #00000010;
+  transition:.2s;
+  border:2px solid transparent;
 }
 
-.category:hover,
-.category.active {
-  border-color: var(--gold);
-  transform: translateY(-3px);
+.category:hover,.category.active {
+  border-color:var(--gold);
+  transform:translateY(-3px);
 }
 
 .category img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
+  width:100%;
+  height:150px;
+  object-fit:cover;
 }
 
 .category h3 {
-  text-align: center;
-  padding: 13px 5px;
-  color: var(--navy);
-  font-size: 14px;
+  text-align:center;
+  padding:13px 5px;
+  color:var(--navy);
+  font-size:14px;
 }
 
 .search-box {
-  display: flex;
-  max-width: 500px;
-  margin: 30px auto;
+  max-width:500px;
+  margin:30px auto;
 }
 
 .search-box input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  outline: none;
-  font-size: 15px;
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  outline:none;
+  font-size:15px;
 }
 
 .products-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 30px 0 18px;
-  flex-wrap: wrap;
-  gap: 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:30px 0 18px;
+  flex-wrap:wrap;
+  gap:10px;
 }
 
 .products-heading h2 {
-  color: var(--navy);
-  font-size: 22px;
+  color:var(--navy);
+  font-size:22px;
 }
 
 .products {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
 }
 
 .product {
-  background: white;
-  border-radius: 9px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #00000010;
+  background:white;
+  border-radius:9px;
+  overflow:hidden;
+  box-shadow:0 3px 12px #00000010;
 }
 
 .product img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
+  width:100%;
+  height:175px;
+  object-fit:cover;
 }
 
-.product-info {
-  padding: 13px;
-}
+.product-info {padding:13px;}
 
 .product h3 {
-  color: var(--navy);
-  font-size: 15px;
-  margin-bottom: 8px;
+  color:var(--navy);
+  font-size:15px;
+  margin-bottom:8px;
 }
 
 .price {
-  color: #168044;
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 12px;
+  color:#168044;
+  font-size:17px;
+  font-weight:bold;
+  margin-bottom:12px;
 }
 
 .order-btn {
-  display: block;
-  text-align: center;
-  background: #168044;
-  color: white;
-  padding: 10px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
+  display:block;
+  text-align:center;
+  background:#168044;
+  color:white;
+  padding:10px;
+  border-radius:5px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
 }
 
 .empty {
-  grid-column: 1/-1;
-  text-align: center;
-  padding: 30px;
-  color: #777;
+  grid-column:1/-1;
+  text-align:center;
+  padding:30px;
+  color:#777;
 }
 
+/* SHOP FOOTER */
+
 footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 40px;
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+  margin-top:40px;
 }
 
 footer h2 {
-  color: var(--gold);
-  margin-bottom: 8px;
+  color:var(--gold);
+  margin-bottom:10px;
+  font-size:25px;
 }
 
-@media(max-width: 700px) {
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .products {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 11px;
-  }
-
-  .category img {
-    height: 125px;
-  }
-
-  .product img {
-    height: 145px;
-  }
-
-  .hero h1 {
-    font-size: 25px;
-  }
+footer p {
+  margin:9px 0;
+  font-size:14px;
 }
 
-@media(max-width: 350px) {
-  .products {
-    grid-template-columns: 1fr;
-  }
+.footer-info {
+  margin:20px auto;
+  line-height:1.8;
+}
+
+.footer-btn {
+  display:inline-block;
+  background:#25D366;
+  color:white;
+  padding:12px 22px;
+  margin:15px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.footer-btn:hover {background:#1eae54;}
+
+footer .copyright {
+  font-size:12px;
+  margin-top:15px;
+  color:#ddd;
+}
+
+@media(max-width:700px) {
+  .categories {grid-template-columns:repeat(2,1fr);}
+  .products {grid-template-columns:repeat(2,1fr);gap:11px;}
+  .category img {height:125px;}
+  .product img {height:145px;}
+  .hero h1 {font-size:25px;}
+}
+
+@media(max-width:350px) {
+  .products {grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -336,7 +340,9 @@ footer h2 {
   </div>
 
   <div class="search-box">
-    <input type="search" id="search" placeholder="🔍 Search slippers..." oninput="renderProducts()">
+    <input type="search" id="search"
+      placeholder="🔍 Search slippers..."
+      oninput="renderProducts()">
   </div>
 
   <div class="products-heading">
@@ -350,71 +356,82 @@ footer h2 {
 
 <footer>
   <h2>RAVI FOOTWEAR</h2>
+
   <p>Walk with Confidence. Walk with Style.</p>
-  <p>Hangal</p>
-  <p style="margin-top:15px;font-size:12px">
+
+  <div class="footer-info">
+    <p>📍 Hangal, Haveri, Karnataka</p>
+    <p>📞 +91 9108652610</p>
+    <p>🕒 Opening Hours: Contact Shop</p>
+  </div>
+
+  <a class="footer-btn"
+     href="https://wa.me/919108652610"
+     target="_blank">
+     Chat on WhatsApp
+  </a>
+
+  <p class="copyright">
     © 2026 Ravi Footwear. All Rights Reserved.
   </p>
 </footer>
 
 <script>
 
-// ADD YOUR ACTUAL PRODUCTS HERE
-// Change image, name, price and category as required.
+// PRODUCT DETAILS
+// Add your actual products, photos and prices here.
 
 const products = [
   {
-    name: "Men Casual Slippers",
-    category: "Men",
-    price: 299,
-    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500"
+    name:"Men Casual Slippers",
+    category:"Men",
+    price:299,
+    image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500"
   },
   {
-    name: "Men Daily Wear",
-    category: "Daily",
-    price: 199,
-    image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"
+    name:"Men Daily Wear",
+    category:"Daily",
+    price:199,
+    image:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"
   },
   {
-    name: "Men Premium Slippers",
-    category: "Premium",
-    price: 599,
-    image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500"
+    name:"Men Premium Slippers",
+    category:"Premium",
+    price:599,
+    image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500"
   },
   {
-    name: "Women Fashion Slippers",
-    category: "Women",
-    price: 399,
-    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
+    name:"Women Fashion Slippers",
+    category:"Women",
+    price:399,
+    image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
   },
   {
-    name: "Women Fancy Slippers",
-    category: "Fancy",
-    price: 499,
-    image: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=500"
+    name:"Women Fancy Slippers",
+    category:"Fancy",
+    price:499,
+    image:"https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=500"
   },
   {
-    name: "Kids Colorful Slippers",
-    category: "Kids",
-    price: 199,
-    image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
+    name:"Kids Colorful Slippers",
+    category:"Kids",
+    price:199,
+    image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
   },
   {
-    name: "Kids Daily Wear",
-    category: "Kids",
-    price: 249,
-    image: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
+    name:"Kids Daily Wear",
+    category:"Kids",
+    price:249,
+    image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
   }
 ];
 
-// CHANGE THIS TO YOUR WHATSAPP NUMBER
-// Include country code, without + or spaces.
-
-const whatsappNumber = "91XXXXXXXXXX";
+// SHOP WHATSAPP NUMBER
+const whatsappNumber = "919108652610";
 
 let selectedCategory = "All";
 
-function filterCategory(category, element) {
+function filterCategory(category,element) {
   selectedCategory = category;
 
   document.querySelectorAll(".category").forEach(item => {
@@ -429,8 +446,8 @@ function filterCategory(category, element) {
   renderProducts();
 
   document.getElementById("products").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    behavior:"smooth",
+    block:"start"
   });
 }
 
@@ -454,7 +471,7 @@ function renderProducts() {
 
   const container = document.getElementById("products");
 
-  if (filtered.length === 0) {
+  if(filtered.length === 0) {
     container.innerHTML =
       '<div class="empty">No products found.</div>';
     return;
@@ -468,10 +485,14 @@ function renderProducts() {
 
     return `
       <div class="product">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img src="${product.image}"
+             alt="${product.name}"
+             loading="lazy">
+
         <div class="product-info">
           <h3>${product.name}</h3>
           <div class="price">₹${product.price}</div>
+
           <a class="order-btn"
              href="https://wa.me/${whatsappNumber}?text=${message}"
              target="_blank">
