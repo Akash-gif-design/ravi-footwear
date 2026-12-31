@@ -225,7 +225,6 @@
     .details{padding:13px;display:flex;flex-direction:column;flex:1}
     .meta{font-size:11px;font-weight:800;color:#4a607a;font-style:italic}
     .details h3{font-size:17px;font-weight:800;font-style:italic;margin:5px 0 4px}
-    .desc{font-size:11.5px;color:var(--muted);line-height:1.45;min-height:33px}
     .price-wrap{margin-top:auto;padding-top:10px}
     .price-line{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
     .price{font-size:17px;font-weight:800;color:var(--ink)}
@@ -460,7 +459,7 @@
         file: "506-Black-Red-1.webp",
         tone: "#1a1a1a", sole: "#1c1c1e", upper: "#b91c1c", shape: "slide", style: "cross-strap-chappal",
         i18n: {
-          en: { name: "Walkmate 506 Black Red Chappals", desc: "Everyday cross-strap chappals with a toe loop." }
+          en: { name: "Walkmate 506 Black Red Chappals" }
         }
       },
       {
@@ -468,7 +467,7 @@
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
         tone: "#c7d0c8", sole: "#f8f5ed", upper: "#39443f", shape: "shoe",
         i18n: {
-          en: { name: "Urban Casual Sneakers", desc: "Sparx-inspired everyday sneakers for outings." }
+          en: { name: "Urban Casual Sneakers" }
         }
       },
       {
@@ -476,7 +475,7 @@
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
         tone: "#d8c6ad", sole: "#f5eee2", upper: "#8b573e", shape: "sandal",
         i18n: {
-          en: { name: "Comfort Strap Sandals", desc: "Paragon / Walkaroo secure straps with relaxed fit." }
+          en: { name: "Comfort Strap Sandals" }
         }
       },
       {
@@ -484,7 +483,7 @@
         file: "IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp",
         tone: "#e5d4dc", sole: "#faf6f8", upper: "#6d435a", shape: "sandal",
         i18n: {
-          en: { name: "Women's Soft Sole Flats", desc: "Lightweight daily wear sandals for home & market." }
+          en: { name: "Women's Soft Sole Flats" }
         }
       },
       {
@@ -492,7 +491,7 @@
         file: "IMG_e9d098c0-de10-400f-bfd3-f325365e42c4.webp",
         tone: "#1a1a1a", sole: "#1f1f1f", upper: "#262626", shape: "sandal",
         i18n: {
-          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)",  }
+          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)" }
         }
       },
       {
@@ -500,7 +499,7 @@
         file: "",
         tone: "#d9e5cf", sole: "#f5f9f0", upper: "#2f5d3a", shape: "shoe",
         i18n: {
-          en: { name: "Kids' School & Play Shoes", desc: "Hytech-grade sturdy grip shoes for active kids." }
+          en: { name: "Kids' School & Play Shoes" }
         }
       }
     ];
@@ -590,7 +589,7 @@
       const t = i18n[lang];
       const list = products.filter(p => {
         const info = p.i18n[lang];
-        const hay = `${info.name} ${p.category} ${p.type || ""} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]} ${info.desc}`.toLowerCase();
+        const hay = `${info.name} ${p.category} ${p.type || ""} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]}`.toLowerCase();
         return (activeCategory === "All" || p.category === activeCategory) && hay.includes(q);
       });
       $("#products").innerHTML = list.length ? list.map(p => {
@@ -600,7 +599,6 @@
           <div class="details">
             <div class="meta">${t.cats[p.category]}${p.type ? ` · ${p.type}` : ""}</div>
             <h3>${info.name}</h3>
-            <div class="desc">${info.desc}</div>
             <div class="price-wrap">
               <div class="price-line">
                 <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
