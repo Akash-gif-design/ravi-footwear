@@ -38,7 +38,7 @@ button{cursor:pointer}
   background:#142b4b;
   color:#ffffff;
   border-bottom:1px solid rgba(255,255,255,.14);
-  min-height:132px;
+  min-height:142px;
   padding:20px 20px 18px;
   box-shadow:0 2px 10px rgba(10,28,50,.12);
   display:flex;
@@ -65,7 +65,7 @@ button{cursor:pointer}
   inherits:false;
 }
 
-/* Separate WHITE box with moving RGB border + centered side-to-side motion */
+/* Separate WHITE box fixed in the middle with moving RGB border */
 .brand-box{
   position:relative;
   display:inline-flex;
@@ -76,7 +76,6 @@ button{cursor:pointer}
   padding:10px 26px;
   box-shadow:0 6px 18px rgba(0,0,0,.22);
   z-index:1;
-  animation:brandMove 3.2s ease-in-out infinite;
 }
 .brand-box::before{
   content:"";
@@ -109,6 +108,7 @@ button{cursor:pointer}
   z-index:1;
   display:inline-block;
   text-align:center;
+  white-space:nowrap;
   font-family:'Saira',Arial,sans-serif;
   font-size:clamp(26px,5.6vw,42px);
   font-weight:900;
@@ -198,10 +198,6 @@ button{cursor:pointer}
 
 @keyframes rgbFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @keyframes rgbBorderSpin{to{--rgb-angle:360deg}}
-@keyframes brandMove{
-  0%,100%{transform:translateX(-12px)}
-  50%{transform:translateX(12px)}
-}
 @supports not (background:paint(something)){
   @keyframes rgbBorderSpin{
     0%{filter:hue-rotate(0deg)}
@@ -209,7 +205,7 @@ button{cursor:pointer}
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-box,.brand-box::before,.brand-rgb{animation:none}
+  .brand-box::before,.brand-rgb{animation:none}
   .brand-rgb{color:#142b4b;-webkit-text-fill-color:#142b4b}
 }
 
