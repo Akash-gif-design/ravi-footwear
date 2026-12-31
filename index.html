@@ -225,6 +225,7 @@
     .details{padding:13px;display:flex;flex-direction:column;flex:1}
     .meta{font-size:11px;font-weight:800;color:#4a607a;font-style:italic}
     .details h3{font-size:17px;font-weight:800;font-style:italic;margin:5px 0 4px}
+    .sizes-note{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
     .price-wrap{margin-top:auto;padding-top:10px}
     .price-line{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
     .price{font-size:17px;font-weight:800;color:var(--ink)}
@@ -282,7 +283,7 @@
     .modal h2{margin:0 0 6px;font-size:22px;font-weight:800}
     .modal p{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
     .modal label{display:block;font-size:12px;font-weight:700;margin:11px 0 5px}
-    .modal input{width:100%;border:1px solid #cfd7e0;border-radius:6px;padding:10px 12px;font-size:13px}
+    .modal input,.modal select{width:100%;border:1px solid #cfd7e0;border-radius:6px;padding:10px 12px;font-size:13px;background:#fff}
     .modal-actions{display:flex;gap:9px;margin-top:16px}
     .modal-actions button{flex:1;padding:11px;border:0;border-radius:7px;font-weight:700;font-size:12.5px}
     .send{background:var(--accent);color:#fff}
@@ -430,7 +431,8 @@
       <input id="custName" type="text" placeholder="Enter your name" />
 
       <label for="custSize" id="lblSize">Shoe / Foot size</label>
-      <input id="custSize" type="text" placeholder="e.g. 8 or Kids 2" />
+      <select id="custSize" style="display:none"></select>
+      <input id="custSizeInput" type="text" placeholder="e.g. 8 or Kids 2" />
 
       <label for="custQty" id="lblQty">Quantity</label>
       <input id="custQty" type="number" min="1" value="1" />
@@ -450,72 +452,65 @@
 
   <script>
     const SHOP_PHONE = "919108652610";
-    const IMAGE_BASE = "./"; // Change to "./images/" if your .webp files are inside a subfolder
+    // Update IMAGE_BASE if your images live in a subfolder (e.g. "./images/") or on a CDN/GitHub Pages URL
+    const IMAGE_BASE = "./";
+
+    const MENS_SLIPPER_SIZES = ["6", "7", "8", "9", "10"];
 
     const products = [
       {
         id: 1, category: "Men", type: "chappals", brand: "Walkmate", articleNo: "506",
+        sizes: MENS_SLIPPER_SIZES,
         price: 240, mrp: 289,
-        file: "506-Black-Red-1.webp",
+        file: "1000060398.webp",
+        fallbackFiles: ["506-Black-Red-1.webp"],
         tone: "#1a1a1a", sole: "#1c1c1e", upper: "#b91c1c", shape: "slide", style: "cross-strap-chappal",
-        i18n: {
-          en: { name: "Walkmate 506 Black Red Chappals" }
-        }
+        i18n: { en: { name: "Walkmate 506 Black Red Chappals" } }
       },
       {
-        id: 2, category: "Men", price: 899, mrp: 1099,
+        id: 2, category: "Men", type: "shoes",
+        sizes: MENS_SLIPPER_SIZES,
+        price: 899, mrp: 1099,
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
+        fallbackFiles: [],
         tone: "#c7d0c8", sole: "#f8f5ed", upper: "#39443f", shape: "shoe",
-        i18n: {
-          en: { name: "Urban Casual Sneakers" }
-        }
+        i18n: { en: { name: "Urban Casual Sneakers" } }
       },
       {
-        id: 3, category: "Men", price: 549, mrp: 649,
+        id: 3, category: "Men", type: "sandals",
+        sizes: MENS_SLIPPER_SIZES,
+        price: 549, mrp: 649,
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
+        fallbackFiles: [],
         tone: "#d8c6ad", sole: "#f5eee2", upper: "#8b573e", shape: "sandal",
-        i18n: {
-          en: { name: "Comfort Strap Sandals" }
-        }
+        i18n: { en: { name: "Comfort Strap Sandals" } }
       },
       {
-  id: 4,
-  category: "Men",
-  type: "covering-sandals",
-  brand: "Walkmate",
-  articleNo: "1018",
-  price: 469,
-  mrp: 489,
-  sizes: [6, 7, 8, 9, 10, 11, 12],
-  colors: ["Brown", "Tan"],
-  file: "IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp",
-  tone: "#9a5b34",
-  sole: "#2b2b2b",
-  upper: "#232323",
-  shape: "sandal",
-  style: "covering-sandal",
-  i18n: {
-    en: {
-      name: "Walkmate Men's Brown & Tan Covering Sandals (Art No. 1018)"
-    }
-  }
-}
-
+        id: 4, category: "Men", type: "covering-sandals", brand: "Walkmate", articleNo: "1018",
+        sizes: [6, 7, 8, 9, 10, 11, 12],
+        colors: ["Brown", "Tan"],
+        price: 469, mrp: 489,
+        file: "1000060404.webp",
+        fallbackFiles: ["IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp"],
+        tone: "#9a5b34", sole: "#2b2b2b", upper: "#232323", shape: "sandal", style: "covering-sandal",
+        i18n: { en: { name: "Walkmate Men's Brown & Tan Covering Sandals (Art No. 1018)" } }
+      },
       {
-        id: 5, category: "Men", price: 300, mrp: 355,
+        id: 5, category: "Men", type: "sandals", brand: "Walkmate", articleNo: "2205",
+        sizes: MENS_SLIPPER_SIZES,
+        price: 300, mrp: 355,
         file: "IMG_e9d098c0-de10-400f-bfd3-f325365e42c4.webp",
+        fallbackFiles: [],
         tone: "#1a1a1a", sole: "#1f1f1f", upper: "#262626", shape: "sandal",
-        i18n: {
-          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)" }
-        }
+        i18n: { en: { name: "Walkmate Men's Black Sandals (Art No. 2205)" } }
       },
       {
-        id: 6, category: "Kids", price: 529, mrp: 629,
+        id: 6, category: "Kids", type: "shoes",
+        price: 529, mrp: 629,
         file: "",
+        fallbackFiles: [],
         tone: "#d9e5cf", sole: "#f5f9f0", upper: "#2f5d3a", shape: "shoe",
-        i18n: {
-          en: { name: "Kids' School & Play Shoes" }
-        }
+        i18n: { en: { name: "Kids' School & Play Shoes" } }
       }
     ];
 
@@ -582,10 +577,50 @@
       return `<svg viewBox="0 0 300 190" aria-hidden="true"><ellipse cx="150" cy="157" rx="112" ry="15" fill="#000" opacity=".09"/><path d="M29 125 Q60 120 91 88 L119 48 Q131 30 151 42 L195 84 Q218 105 263 111 Q280 115 279 139 Q276 157 252 160 L55 160 Q23 158 22 141 Q21 130 29 125Z" fill="${u}"/><path d="M119 48 Q135 36 151 49 L192 88 Q165 103 105 107 L79 101Z" fill="${p.tone}"/><path d="M29 133 Q132 148 276 132 L279 143 Q276 157 252 160 L55 160 Q23 158 22 141Z" fill="${s}"/></svg>`;
     }
 
+    function candidateUrls(p) {
+      const files = [p.file, ...(p.fallbackFiles || [])].filter(Boolean);
+      const urls = [];
+      for (const f of files) {
+        if (/^https?:\/\//i.test(f)) {
+          urls.push(f);
+        } else {
+          const base = IMAGE_BASE.endsWith("/") ? IMAGE_BASE : `${IMAGE_BASE}/`;
+          urls.push(`${base}${encodeURIComponent(f)}`);
+        }
+      }
+      return urls;
+    }
+
     function productVisual(p, altText) {
-      if (!p.file) return shoeSvg(p);
-      const src = `${IMAGE_BASE}${encodeURIComponent(p.file)}`;
-      return `<img src="${src}" alt="${escapeAttr(altText)}" loading="lazy" decoding="async" data-fallback="1">`;
+      const urls = candidateUrls(p);
+      if (!urls.length) return shoeSvg(p);
+      const candidatesAttr = escapeAttr(JSON.stringify(urls));
+      return `<img src="${urls[0]}" data-candidates="${candidatesAttr}" data-idx="0" alt="${escapeAttr(altText)}" loading="eager" decoding="async">`;
+    }
+
+    function attachImageFallbacks() {
+      document.querySelectorAll("#products img[data-candidates]").forEach(img => {
+        const card = img.closest(".product");
+        const id = +card?.querySelector(".order")?.dataset.id;
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+
+        const onErr = () => {
+          let candidates = [];
+          try { candidates = JSON.parse(img.dataset.candidates || "[]"); } catch (_) {}
+          const nextIdx = (parseInt(img.dataset.idx || "0", 10) || 0) + 1;
+          if (nextIdx < candidates.length) {
+            img.dataset.idx = String(nextIdx);
+            img.src = candidates[nextIdx];
+          } else {
+            img.removeEventListener("error", onErr);
+            img.outerHTML = shoeSvg(p);
+          }
+        };
+
+        img.addEventListener("error", onErr);
+        if (img.complete && img.naturalWidth === 0) onErr();
+      });
     }
 
     function renderFilters() {
@@ -609,11 +644,15 @@
       });
       $("#products").innerHTML = list.length ? list.map(p => {
         const info = p.i18n[lang];
+        const sizeLine = p.category === "Men" && Array.isArray(p.sizes)
+          ? `<div class="sizes-note">Sizes: ${p.sizes.join(", ")}</div>`
+          : "";
         return `<article class="product">
           <div class="visual">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
           <div class="details">
             <div class="meta">${t.cats[p.category]}${p.type ? ` · ${p.type}` : ""}</div>
             <h3>${info.name}</h3>
+            ${sizeLine}
             <div class="price-wrap">
               <div class="price-line">
                 <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
@@ -626,16 +665,7 @@
         </article>`;
       }).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">${t.noMatch}</div>`;
 
-      document.querySelectorAll('#products img[data-fallback="1"]').forEach(img => {
-        const card = img.closest(".product");
-        const id = +card?.querySelector(".order")?.dataset.id;
-        const p = products.find(item => item.id === id);
-        if (!p) return;
-        img.addEventListener("error", () => {
-          img.outerHTML = shoeSvg(p);
-        }, { once: true });
-      });
-
+      attachImageFallbacks();
       document.querySelectorAll(".order").forEach(b => b.onclick = () => openOrder(+b.dataset.id));
     }
 
@@ -672,7 +702,7 @@
       $("#footerText").innerHTML = t.footerHtml(new Date().getFullYear());
       $("#modalTitle").textContent = t.modalTitle;
       $("#lblName").textContent = t.lblName; $("#custName").placeholder = t.phName;
-      $("#lblSize").textContent = t.lblSize; $("#custSize").placeholder = t.phSize;
+      $("#lblSize").textContent = t.lblSize; $("#custSizeInput").placeholder = t.phSize;
       $("#lblQty").textContent = t.lblQty;
       $("#lblNote").textContent = t.lblNote; $("#custNote").placeholder = t.phNote;
       $("#closeModal").textContent = t.closeModal;
@@ -687,6 +717,20 @@
       const info = selected.i18n[lang], t = i18n[lang];
       $("#modalProduct").textContent = `${info.name} · ${t.offerPrefix}${selected.price} (${t.mrpPrefix}${selected.mrp})`;
       $("#custQty").value = 1;
+
+      const sizeSelect = $("#custSize");
+      const sizeInput = $("#custSizeInput");
+      if (selected.category === "Men" && Array.isArray(selected.sizes) && selected.sizes.length) {
+        sizeSelect.innerHTML = selected.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
+        sizeSelect.value = selected.sizes.includes(8) || selected.sizes.includes("8") ? "8" : String(selected.sizes[0]);
+        sizeSelect.style.display = "block";
+        sizeInput.style.display = "none";
+      } else {
+        sizeSelect.style.display = "none";
+        sizeInput.style.display = "block";
+        sizeInput.value = "";
+      }
+
       $("#modalBack").classList.add("show");
       $("#custName").focus();
     }
@@ -696,7 +740,9 @@
     function sendOrder() {
       if (!selected) return;
       const t = i18n[lang], info = selected.i18n[lang];
-      const name = $("#custName").value.trim(), size = $("#custSize").value.trim();
+      const name = $("#custName").value.trim();
+      const useSelect = selected.category === "Men" && Array.isArray(selected.sizes) && selected.sizes.length;
+      const size = (useSelect ? $("#custSize").value : $("#custSizeInput").value).trim();
       const qty = Math.max(1, parseInt($("#custQty").value) || 1), note = $("#custNote").value.trim();
       if (!name || !size) { alert(t.alertMissing); return; }
       orderCount += qty;
