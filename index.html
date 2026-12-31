@@ -6,12 +6,12 @@
   <title>RAVI FOOTWEAR | Hangal, Haveri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=Noto+Sans+Kannada:wght@400;700;800&family=Saira:ital,wght@0,400;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet" />
   <style>
     :root{ --ink:#142b4b; --muted:#5f6c7b; --paper:#ffffff; --card:#ffffff; --line:#e6ebf0; --accent:#16834f; --accent-dark:#116b40; --soft:#f5f7fa; }
-    *{box-sizing:border-box;font-family:'Saira','Noto Sans Kannada','Noto Sans Devanagari',Arial,sans-serif}
+    *{box-sizing:border-box;font-family:'Saira',Arial,sans-serif}
     html{scroll-behavior:smooth}
-    body{ margin:0; background:#ffffff; color:var(--ink); font-family:'Saira','Noto Sans Kannada','Noto Sans Devanagari',Arial,sans-serif; }
+    body{ margin:0; background:#ffffff; color:var(--ink); font-family:'Saira',Arial,sans-serif; }
     button,input,select{font-family:inherit}
     button{cursor:pointer}
     .wrap{max-width:1180px;margin:auto;padding:0 20px}
@@ -331,8 +331,6 @@
 
     <div class="nav-right">
       <button class="pill active-lang" data-lang="en">English</button>
-      <button class="pill" data-lang="kn">ಕನ್ನಡ</button>
-      <button class="pill" data-lang="hi">हिन्दी</button>
       <button class="pill cart-pill" id="cartBtn"><span id="orderLbl">Pack &amp; Pay Order</span> (<span id="cartCount">0</span>)</button>
     </div>
   </header>
@@ -461,9 +459,7 @@
         file: "506-Black-Red-1.webp",
         tone: "#c7a77e", sole: "#f4eee2", upper: "#405747", shape: "slide",
         i18n: {
-          en: { name: "Classic Everyday Slides", desc: "Comfortable everyday footwear." },
-          kn: { name: "ಕ್ಲಾಸಿಕ್ ಎವ್ರಿಡೇ ಸ್ಲೈಡ್ಸ್", desc: "ದೈನಂದಿನ ಬಳಕೆಗೆ ಆರಾಮದಾಯಕ ಚಪ್ಪಲಿ." },
-          hi: { name: "क्लासिक एवरीडे स्लाइड्स", desc: "रोज़ाना पहनने के लिए आरामदायक चप्पल।" }
+          en: { name: "Classic Everyday Slides", desc: "Comfortable everyday footwear." }
         }
       },
       {
@@ -471,9 +467,7 @@
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
         tone: "#c7d0c8", sole: "#f8f5ed", upper: "#39443f", shape: "shoe",
         i18n: {
-          en: { name: "Urban Casual Sneakers", desc: "Sparx-inspired everyday sneakers for outings." },
-          kn: { name: "ಅರ್ಬನ್ ಕ್ಯಾಶುಯಲ್ ಸ್ನೀಕರ್ಸ್", desc: "ಹೊರಗಡೆ ಹೋಗಲು ಸ್ಪಾರ್ಕ್ಸ್ ಶೈಲಿಯ ದೈನಂದಿನ ಶೂಗಳು." },
-          hi: { name: "अर्बन कैजुअल स्नीकर्स", desc: "बाहर जाने के लिए स्पार्क्स स्टाइल रोज़ाना के स्नीकर्स।" }
+          en: { name: "Urban Casual Sneakers", desc: "Sparx-inspired everyday sneakers for outings." }
         }
       },
       {
@@ -481,9 +475,7 @@
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
         tone: "#d8c6ad", sole: "#f5eee2", upper: "#8b573e", shape: "sandal",
         i18n: {
-          en: { name: "Comfort Strap Sandals", desc: "Paragon / Walkaroo secure straps with relaxed fit." },
-          kn: { name: "ಕಂಫರ್ಟ್ ಸ್ಟ್ರ್ಯಾಪ್ ಸ್ಯಾಂಡಲ್ಸ್", desc: "ಪ್ಯಾರಾಗಾನ್ / ವಾಕರೂ ಗಟ್ಟಿ ಸ್ಟ್ರ್ಯಾಪ್‌ಗಳೊಂದಿಗೆ ಆರಾಮದಾಯಕ ಫಿಟ್." },
-          hi: { name: "कम्फर्ट स्ट्रैप सैंडल्स", desc: "पैरागॉन / वॉकरू मजबूत स्ट्रैप और आरामदायक फिट।" }
+          en: { name: "Comfort Strap Sandals", desc: "Paragon / Walkaroo secure straps with relaxed fit." }
         }
       },
       {
@@ -491,9 +483,7 @@
         file: "IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp",
         tone: "#e5d4dc", sole: "#faf6f8", upper: "#6d435a", shape: "sandal",
         i18n: {
-          en: { name: "Women's Soft Sole Flats", desc: "Lightweight daily wear sandals for home & market." },
-          kn: { name: "ಮಹಿಳೆಯರ ಸಾಫ್ಟ್ ಸೋಲ್ ಫ್ಲಾಟ್ಸ್", desc: "ಮನೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆಗೆ ಹಗುರವಾದ ದೈನಂದಿನ ಚಪ್ಪಲಿ." },
-          hi: { name: "महिलाओं के सॉफ्ट सोल फ्लैट्स", desc: "घर और बाज़ार के लिए हल्की रोज़ाना पहनने वाली सैंडल।" }
+          en: { name: "Women's Soft Sole Flats", desc: "Lightweight daily wear sandals for home & market." }
         }
       },
       {
@@ -501,20 +491,15 @@
         file: "IMG_e9d098c0-de10-4 00f-bfd3-f325365e42c4.webp",
         tone: "#1a1a1a", sole: "#1f1f1f", upper: "#262626", shape: "sandal",
         i18n: {
-          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)", desc: "Black strap sandals with red accents for everyday wear." },
-          kn: { name: "ವಾಕ್‌ಮೇಟ್ ಪುರುಷರ ಕಪ್ಪು ಸ್ಯಾಂಡಲ್‌ಗಳು (ಆರ್ಟ್ ನಂ. 2205)", desc: "ದೈನಂದಿನ ಬಳಕೆಗೆ ಕೆಂಪು ವಿನ್ಯಾಸದ ಕಪ್ಪು ಸ್ಟ್ರಾಪ್ ಸ್ಯಾಂಡಲ್‌ಗಳು." },
-          hi: { name: "वॉकमेड पुरुषों के काले सैंडल (आर्ट नं. 2205)", desc: "रोज़मर्रा के इस्तेमाल के लिए लाल डिटेल वाले काले स्ट्रैप सैंडल।" }
+          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)", desc: "Black strap sandals with red accents for everyday wear." }
         }
       },
-
       {
         id: 6, category: "Kids", price: 529, mrp: 629,
         file: "",
         tone: "#d9e5cf", sole: "#f5f9f0", upper: "#2f5d3a", shape: "shoe",
         i18n: {
-          en: { name: "Kids' School & Play Shoes", desc: "Hytech-grade sturdy grip shoes for active kids." },
-          kn: { name: "ಮಕ್ಕಳ ಶಾಲೆ ಮತ್ತು ಆಟದ ಶೂಗಳು", desc: "ಚಟುವಟಿಕೆಯ ಮಕ್ಕಳಿಗೆ ಹೈಟೆಕ್ ದರ್ಜೆಯ ಗಟ್ಟಿ ಗ್ರಿಪ್ ಶೂಗಳು." },
-          hi: { name: "बच्चों के स्कूल और प्ले शूज़", desc: "बच्चों के लिए हाइटेक ग्रिप वाले टिकाऊ शूज़।" }
+          en: { name: "Kids' School & Play Shoes", desc: "Hytech-grade sturdy grip shoes for active kids." }
         }
       }
     ];
@@ -565,98 +550,6 @@
         closeModal:"Cancel", sendOrder:"Send on WhatsApp",
         modalNotice:"No online checkout—we pack your item after WhatsApp confirmation; pay via Cash or UPI (9108652610) when collecting. Size exchange 1 time only; no returns.",
         alertMissing:"Please enter your name and shoe/foot size."
-      },
-      kn: {
-        htmlLang:"kn", brandTitle:"ರವಿ ಫುಟ್‌ವೇರ್", headerLoc:"ಹಾನಗಲ್ ಹಾವೇರಿ ಕರ್ನಾಟಕ - 581104", hdrWa:"ವಾಟ್ಸಾಪ್: 9108652610",
-        orderLbl:"ಪ್ಯಾಕ್ ಮತ್ತು ಪಾವತಿ", brandsLbl:"ಲಭ್ಯ ಬ್ರ್ಯಾಂಡ್‌ಗಳು:", moreBrands:"ಮತ್ತು ಇತರವು",
-        eyebrow:"ಪುರುಷರು · ಮಹಿಳೆಯರು · ಮಕ್ಕಳು · ರಿಟೇಲ್", secTitle:"ಫುಟ್‌ವೇರ್ ಸಂಗ್ರಹ",
-        secSub:"ವಾಟ್ಸಾಪ್ ಮೂಲಕ ತಿಳಿಸಿ—ನಿಮ್ಮ ಜೋಡಿಯನ್ನು ಪ್ಯಾಕ್ ಮಾಡಿ ಇಡುತ್ತೇವೆ, ಪಾವತಿಸಿ ಪಡೆದುಕೊಳ್ಳಿ.",
-        shopInfoCta:"ಅಂಗಡಿ ವಿಳಾಸ ಮತ್ತು ಮ್ಯಾಪ್ ↓", search:"ಚಪ್ಪಲಿ, ಬೂಟು, ಬ್ರ್ಯಾಂಡ್ ಹುಡುಕಿ...",
-        cats:{All:"ಎಲ್ಲಾ",Men:"ಪುರುಷರು",Women:"ಮಹಿಳೆಯರು",Kids:"ಮಕ್ಕಳು"},
-        savePrefix:"ಉಳಿತಾಯ ₹", mrpPrefix:"MRP ₹", offerPrefix:"ದರ ₹", orderBtn:"ಪ್ಯಾಕಿಂಗ್ ವಿನಂತಿ ↗",
-        noMatch:"ಯಾವುದೇ ಫುಟ್‌ವೇರ್ ಕಂಡುಬಂದಿಲ್ಲ.", panelEyebrow:"1975ಕ್ಕಿಂತ ಮೊದಲು ಸ್ಥಾಪಿತ",
-        panelTitle:"ರವಿ ಫುಟ್‌ವೇರ್ – ವಿಳಾಸ ಮತ್ತು ನಿಯಮಗಳು", hBasic:"1. ಅಂಗಡಿ ಮತ್ತು ಸಂಪರ್ಕ ಮಾಹಿತಿ",
-        basicList:[
-          '<strong>ಅಂಗಡಿ:</strong> ರವಿ ಫುಟ್‌ವೇರ್ (ರಿಟೇಲ್)',
-          '<strong>ಮಾಲೀಕರು:</strong> ರವಿ ಸತಪತಿ',
-          '<strong>ವಿಳಾಸ:</strong> ರವಿ ಫುಟ್‌ವೇರ್ ಹಾನಗಲ್, ಹಾನಗಲ್, ಹಾವೇರಿ – 581104',
-          '<strong>ಪ್ರಾರಂಭ:</strong> 1975ಕ್ಕಿಂತ ಮೊದಲು',
-          '<strong>ಫೋನ್ / ವಾಟ್ಸಾಪ್ / UPI:</strong> <a href="tel:9108652610">9108652610</a>',
-          '<strong>ಇಮೇಲ್:</strong> <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a>'
-        ],
-        hHours:"2. ಸಮಯ ಮತ್ತು ಪಾವತಿ",
-        hoursList:[
-          '<strong>ಸಮಯ:</strong> ಬೆಳಿಗ್ಗೆ 8:30 – ರಾತ್ರಿ 10:00',
-          '<strong>ವಾರದ ರಜೆ:</strong> ರಜೆ ಇಲ್ಲ (ಎಲ್ಲಾ ದಿನ ತೆರೆದಿರುತ್ತದೆ)',
-          '<strong>ನಗದು:</strong> ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ',
-          '<strong>UPI (GPay / PhonePe):</strong> ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ (9108652610)',
-          '<strong>ಕಾರ್ಡ್ ಪಾವತಿ:</strong> ಲಭ್ಯವಿಲ್ಲ',
-          '<strong>ಸಂಗ್ರಹ:</strong> ಪುರುಷರು, ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳು'
-        ],
-        hPolicy:"3. ಪ್ಯಾಕಿಂಗ್, ಬದಲಾವಣೆ ಮತ್ತು ರಿಟರ್ನ್",
-        policyList:[
-          '<strong>ವಾಟ್ಸಾಪ್ ಆರ್ಡರ್:</strong> ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ತಿಳಿಸಿ; ಪ್ಯಾಕ್ ಮಾಡಿದ ನಂತರ ಪಾವತಿಸಿ ಪಡೆದುಕೊಳ್ಳಿ.',
-          '<strong>ಬದಲಾವಣೆ ನಿಯಮ:</strong> ಹೌದು — ಸೈಜ್ ಬದಲಾವಣೆ <strong>ಕೇವಲ 1 ಬಾರಿ</strong>.',
-          '<strong>ರಿಟರ್ನ್ ನಿಯಮ:</strong> ರಿಟರ್ನ್ ಇಲ್ಲ.',
-          '<strong>ದರ ಮತ್ತು ಆಫರ್:</strong> ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ತೋರಿಸಲಾಗಿದೆ; ಅಂತಿಮ ಸ್ಟಾಕ್ ಅಂಗಡಿಯಿಂದ ಖಚಿತವಾಗುತ್ತದೆ.'
-        ],
-        mapHeading:"ಹಾನಗಲ್‌ನಲ್ಲಿರುವ ರವಿ ಫುಟ್‌ವೇರ್‌ಗೆ ಭೇಟಿ ನೀಡಿ",
-        mapDesc:"ಹಾನಗಲ್, ಹಾವೇರಿ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ 581104. ಗೂಗಲ್ ಮ್ಯಾಪ್ ತೆರೆಯಲು ಕೆಳಗೆ ಒತ್ತಿ.",
-        btnMap:"ಗೂಗಲ್ ಮ್ಯಾಪ್ ತೆರೆಯಿರಿ ↗", btnWa:"ವಾಟ್ಸಾಪ್ 9108652610", floatWa:"ವಾಟ್ಸಾಪ್ ಪ್ಯಾಕ್ ವಿನಂತಿ ↗",
-        footerBrand:"ರವಿ ಫುಟ್‌ವೇರ್",
-        footerHtml:(y)=>`ಮಾಲೀಕರು: ರವಿ ಸತಪತಿ · 1975ಕ್ಕಿಂತ ಮೊದಲು ಸ್ಥಾಪಿತ · ರಿಟೇಲ್ ಅಂಗಡಿ<br>ಹಾನಗಲ್, ಹಾವೇರಿ, ಕರ್ನಾಟಕ 581104 · 8:30 – 10:00 (ರಜೆ ಇಲ್ಲ)<br>ವಾಟ್ಸಾಪ್ / UPI: <a href="tel:9108652610">9108652610</a> · <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a><br>© ${y} ರವಿ ಫುಟ್‌ವೇರ್`,
-        modalTitle:"ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪ್ಯಾಕಿಂಗ್ ವಿನಂತಿ", lblName:"ನಿಮ್ಮ ಹೆಸರು", phName:"ನಿಮ್ಮ ಹೆಸರು ನಮೂದಿಸಿ",
-        lblSize:"ಶೂ / ಪಾದದ ಸೈಜ್", phSize:"ಉದಾ: 8 ಅಥವಾ ಮಕ್ಕಳ 2", lblQty:"ಸಂಖ್ಯೆ",
-        lblNote:"ಹೆಚ್ಚಿನ ವಿವರ (ಐಚ್ಛಿಕ)", phNote:"ಬಣ್ಣ, ಬ್ರ್ಯಾಂಡ್ ಅಥವಾ ಪ್ರಶ್ನೆ",
-        closeModal:"ರದ್ದುಮಾಡಿ", sendOrder:"ವಾಟ್ಸಾಪ್‌ಗೆ ಕಳುಹಿಸಿ",
-        modalNotice:"ಆನ್‌ಲೈನ್ ಪಾವತಿ ಇಲ್ಲ—ವಾಟ್ಸಾಪ್ ಖಚಿತತೆಯ ನಂತರ ಪ್ಯಾಕ್ ಮಾಡುತ್ತೇವೆ; ನಗದು ಅಥವಾ UPI (9108652610) ಪಾವತಿಸಿ. ಸೈಜ್ ಬದಲಾವಣೆ 1 ಬಾರಿ ಮಾತ್ರ; ರಿಟರ್ನ್ ಇಲ್ಲ.",
-        alertMissing:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸೈಜ್ ನಮೂದಿಸಿ."
-      },
-      hi: {
-        htmlLang:"hi", brandTitle:"रवि फुटवियर", headerLoc:"हांगल हावेरी कर्नाटक - 581104", hdrWa:"व्हाट्सएप: 9108652610",
-        orderLbl:"पैक और भुगतान", brandsLbl:"उपलब्ध ब्रांड:", moreBrands:"और अन्य",
-        eyebrow:"पुरुष · महिला · बच्चे · रिटेल", secTitle:"फुटवियर कैटलॉग",
-        secSub:"व्हाट्सएप पर संदेश दें—हम आपकी जोड़ी पैक कर देंगे, भुगतान कर लें।",
-        shopInfoCta:"दुकान का पता और मैप ↓", search:"जूते, चप्पल, ब्रांड खोजें...",
-        cats:{All:"सभी",Men:"पुरुष",Women:"महिला",Kids:"बच्चे"},
-        savePrefix:"बचत ₹", mrpPrefix:"MRP ₹", offerPrefix:"ऑफर ₹", orderBtn:"पैकिंग अनुरोध ↗",
-        noMatch:"कोई फुटवियर नहीं मिला।", panelEyebrow:"1975 से पहले स्थापित",
-        panelTitle:"रवि फुटवियर – पता और नियम", hBasic:"1. दुकान और संपर्क जानकारी",
-        basicList:[
-          '<strong>दुकान:</strong> रवि फुटवियर (रिटेल)',
-          '<strong>मालिक:</strong> रवि सतपति',
-          '<strong>पता:</strong> रवि फुटवियर हांगल, हांगल, हावेरी – 581104',
-          '<strong>शुरुआत:</strong> 1975 से पहले',
-          '<strong>फ़ोन / व्हाट्सएप / UPI:</strong> <a href="tel:9108652610">9108652610</a>',
-          '<strong>ईमेल:</strong> <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a>'
-        ],
-        hHours:"2. समय और भुगतान",
-        hoursList:[
-          '<strong>समय:</strong> सुबह 8:30 – रात 10:00',
-          '<strong>साप्ताहिक छुट्टी:</strong> कोई छुट्टी नहीं (सभी दिन खुला)',
-          '<strong>नकद:</strong> स्वीकार्य',
-          '<strong>UPI (GPay / PhonePe):</strong> स्वीकार्य (9108652610)',
-          '<strong>कार्ड भुगतान:</strong> उपलब्ध नहीं',
-          '<strong>कलेक्शन:</strong> पुरुष, महिला और बच्चे'
-        ],
-        hPolicy:"3. पैकिंग, एक्सचेंज और रिटर्न",
-        policyList:[
-          '<strong>व्हाट्सएप ऑर्डर:</strong> व्हाट्सएप पर अनुरोध दें; पैक होने के बाद भुगतान करके लें।',
-          '<strong>एक्सचेंज नियम:</strong> हाँ — साइज़ एक्सचेंज <strong>केवल 1 बार</strong>।',
-          '<strong>रिटर्न नियम:</strong> रिटर्न नहीं।',
-          '<strong>कीमत और ऑफर:</strong> कैटलॉग में दर्शित; अंतिम स्टॉक दुकान से पक्का करें।'
-        ],
-        mapHeading:"हांगल में रवि फुटवियर आएं",
-        mapDesc:"हांगल, हावेरी ज़िला, कर्नाटक 581104। गूगल मैप्स खोलने के लिए नीचे टैप करें।",
-        btnMap:"गूगल मैप्स खोलें ↗", btnWa:"व्हाट्सएप 9108652610", floatWa:"व्हाट्सएप पैक अनुरोध ↗",
-        footerBrand:"रवि फुटवियर",
-        footerHtml:(y)=>`मालिक: रवि सतपति · 1975 से पहले स्थापित · रिटेल दुकान<br>हांगल, हावेरी, कर्नाटक 581104 · 8:30 – 10:00 (कोई छुट्टी नहीं)<br>व्हाट्सएप / UPI: <a href="tel:9108652610">9108652610</a> · <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a><br>© ${y} रवि फुटवियर`,
-        modalTitle:"व्हाट्सएप पर पैकिंग अनुरोध", lblName:"आपका नाम", phName:"अपना नाम लिखें",
-        lblSize:"जूते / पैर का साइज़", phSize:"जैसे: 8 या बच्चों का 2", lblQty:"मात्रा",
-        lblNote:"अतिरिक्त विवरण (वैकल्पिक)", phNote:"रंग, ब्रांड या सवाल",
-        closeModal:"रद्द करें", sendOrder:"व्हाट्सएप पर भेजें",
-        modalNotice:"ऑनलाइन पेमेंट नहीं—व्हाट्सएप पुष्टि के बाद पैक करते हैं; नकद या UPI (9108652610) से भुगतान करें। साइज़ एक्सचेंज 1 बार; रिटर्न नहीं।",
-        alertMissing:"कृपया अपना नाम और साइज़ लिखें।"
       }
     };
 
