@@ -225,8 +225,21 @@
     .details{padding:13px;display:flex;flex-direction:column;flex:1}
     .meta{font-size:11px;font-weight:800;color:#4a607a;font-style:italic}
     .details h3{font-size:17px;font-weight:800;font-style:italic;margin:5px 0 4px}
-    .sizes-note{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
-    .price-wrap{margin-top:auto;padding-top:10px}
+    .art-line{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:6px}
+
+    /* Interactive size chips on each card (no pre-selected size) */
+    .size-picker{margin:4px 0 8px}
+    .size-lbl{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+    .size-chips{display:flex;flex-wrap:wrap;gap:5px}
+    .size-chip{
+      border:1px solid #cfd7e0;background:#f7f9fb;color:var(--ink);
+      border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:800;
+      line-height:1.2;transition:background .15s,color .15s,border-color .15s;
+    }
+    .size-chip:hover{border-color:var(--ink)}
+    .size-chip.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+    .price-wrap{margin-top:auto;padding-top:8px}
     .price-line{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
     .price{font-size:17px;font-weight:800;color:var(--ink)}
     .mrp{font-size:12px;color:#8a95a2;text-decoration:line-through}
@@ -360,13 +373,13 @@
         <div>
           <div class="eyebrow" id="eyebrow">MEN · WOMEN · KIDS · RETAIL</div>
           <h2 id="secTitle">Footwear Catalogue</h2>
-          <p id="secSub">Message us on WhatsApp to reserve—we pack your pair and you pay &amp; collect.</p>
+          <p id="secSub">Tap a size to mark ✓ on it, then request packing on WhatsApp.</p>
         </div>
         <a class="btn-map" href="#shop-details" id="shopInfoCta">Visit Shop &amp; Map ↓</a>
       </div>
 
       <div class="tools">
-        <input class="search" id="search" type="search" placeholder="Search footwear, brands, men/women/kids..." />
+        <input class="search" id="search" type="search" placeholder="Search footwear, brands, article no, men/women/kids..." />
         <div class="filters" id="filters"></div>
       </div>
       <div class="grid" id="products"></div>
@@ -432,7 +445,7 @@
 
       <label for="custSize" id="lblSize">Shoe / Foot size</label>
       <select id="custSize" style="display:none"></select>
-      <input id="custSizeInput" type="text" placeholder="e.g. 8 or Kids 2" />
+      <input id="custSizeInput" type="text" placeholder="e.g. Kids 2" />
 
       <label for="custQty" id="lblQty">Quantity</label>
       <input id="custQty" type="number" min="1" value="1" />
@@ -452,10 +465,10 @@
 
   <script>
     const SHOP_PHONE = "919108652610";
-    // Update IMAGE_BASE if your images live in a subfolder (e.g. "./images/") or on a CDN/GitHub Pages URL
     const IMAGE_BASE = "./";
 
     const MENS_SLIPPER_SIZES = ["6", "7", "8", "9", "10"];
+    const WOMENS_SLIPPER_SIZES = ["5", "6", "7", "8", "9"];
 
     const products = [
       {
@@ -468,7 +481,7 @@
         i18n: { en: { name: "Walkmate 506 Black Red Chappals" } }
       },
       {
-        id: 2, category: "Men", type: "shoes",
+        id: 2, category: "Men", type: "shoes", brand: "Sparx", articleNo: "NA",
         sizes: MENS_SLIPPER_SIZES,
         price: 899, mrp: 1099,
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
@@ -477,7 +490,7 @@
         i18n: { en: { name: "Urban Casual Sneakers" } }
       },
       {
-        id: 3, category: "Men", type: "sandals",
+        id: 3, category: "Men", type: "sandals", brand: "Paragon", articleNo: "NA",
         sizes: MENS_SLIPPER_SIZES,
         price: 549, mrp: 649,
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
@@ -505,22 +518,74 @@
         i18n: { en: { name: "Walkmate Men's Black Sandals (Art No. 2205)" } }
       },
       {
-        id: 6, category: "Kids", type: "shoes",
+        id: 6, category: "Kids", type: "shoes", brand: "Hytech", articleNo: "NA",
         price: 529, mrp: 629,
         file: "",
         fallbackFiles: [],
         tone: "#d9e5cf", sole: "#f5f9f0", upper: "#2f5d3a", shape: "shoe",
         i18n: { en: { name: "Kids' School & Play Shoes" } }
+      },
+      {
+        id: 7, category: "Women", type: "slippers", brand: "Paragon", articleNo: "4",
+        sizes: WOMENS_SLIPPER_SIZES,
+        price: 349, mrp: 429,
+        file: "4.webp",
+        fallbackFiles: [],
+        tone: "#e5d4dc", sole: "#faf6f8", upper: "#6d435a", shape: "sandal",
+        i18n: { en: { name: "Women's Daily Slippers (Art No. 4)" } }
+      },
+      {
+        id: 8, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2046",
+        sizes: WOMENS_SLIPPER_SIZES,
+        colors: ["Pink"],
+        price: 399, mrp: 479,
+        file: "PL-2046-Pink.webp",
+        fallbackFiles: [],
+        tone: "#f3c6d4", sole: "#fff5f8", upper: "#d15b84", shape: "slide",
+        i18n: { en: { name: "Women's Pink Slippers (Art No. PL-2046)" } }
+      },
+      {
+        id: 9, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2027",
+        sizes: WOMENS_SLIPPER_SIZES,
+        colors: ["Blue"],
+        price: 399, mrp: 479,
+        file: "PL-2027-BLUE.webp",
+        fallbackFiles: [],
+        tone: "#c7ddf5", sole: "#f2f7fc", upper: "#2563eb", shape: "slide",
+        i18n: { en: { name: "Women's Blue Slippers (Art No. PL-2027)" } }
+      },
+      {
+        id: 10, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2044",
+        sizes: WOMENS_SLIPPER_SIZES,
+        colors: ["Grey"],
+        price: 399, mrp: 479,
+        file: "PL-2044-Grey.webp",
+        fallbackFiles: [],
+        tone: "#d6dbe0", sole: "#f5f7f9", upper: "#64748b", shape: "slide",
+        i18n: { en: { name: "Women's Grey Slippers (Art No. PL-2044)" } }
+      },
+      {
+        id: 11, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2063",
+        sizes: WOMENS_SLIPPER_SIZES,
+        colors: ["Maroon"],
+        price: 399, mrp: 479,
+        file: "PL-2063-maroon.webp",
+        fallbackFiles: [],
+        tone: "#c99aa6", sole: "#faf4f6", upper: "#7f1d1d", shape: "slide",
+        i18n: { en: { name: "Women's Maroon Slippers (Art No. PL-2063)" } }
       }
     ];
+
+    // Stores only sizes explicitly tapped/marked with ✓ by the customer
+    const markedSizeByProduct = {};
 
     const i18n = {
       en: {
         htmlLang:"en", brandTitle:"RAVI FOOTWEAR", headerLoc:"HANGAL HAVERI KARNATAKA - 581104", hdrWa:"WhatsApp: 9108652610",
         orderLbl:"Pack & Pay Order", brandsLbl:"Brands Available:", moreBrands:"& More",
         eyebrow:"MEN · WOMEN · KIDS · RETAIL", secTitle:"Footwear Catalogue",
-        secSub:"Message us on WhatsApp to reserve—we pack your pair and you pay & collect.",
-        shopInfoCta:"Visit Shop & Map ↓", search:"Search footwear, brands, men/women/kids...",
+        secSub:"Tap a size to mark ✓ on it, then request packing on WhatsApp.",
+        shopInfoCta:"Visit Shop & Map ↓", search:"Search footwear, brands, article no, men/women/kids...",
         cats:{All:"All",Men:"Men",Women:"Women",Kids:"Kids"},
         savePrefix:"Save ₹", mrpPrefix:"MRP ₹", offerPrefix:"Offer ₹", orderBtn:"Request Packing ↗",
         noMatch:"No matching footwear found.", panelEyebrow:"TRUSTED SINCE BEFORE 1975",
@@ -555,7 +620,7 @@
         footerBrand:"RAVI FOOTWEAR",
         footerHtml:(y)=>`Owner: Ravi Satapati · Est. Before 1975 · Retail Store<br>Hangal, Haveri, Karnataka 581104 · 8:30 AM – 10:00 PM (No Holiday)<br>WhatsApp / UPI: <a href="tel:9108652610">9108652610</a> · <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a><br>© ${y} RAVI FOOTWEAR`,
         modalTitle:"Request Packing on WhatsApp", lblName:"Your name", phName:"Enter your name",
-        lblSize:"Shoe / Foot size", phSize:"e.g. 8 or Kids 2", lblQty:"Quantity",
+        lblSize:"Shoe / Foot size", phSize:"e.g. Kids 2", lblQty:"Quantity",
         lblNote:"Extra details (optional)", phNote:"Colour, brand preference, or question",
         closeModal:"Cancel", sendOrder:"Send on WhatsApp",
         modalNotice:"No online checkout—we pack your item after WhatsApp confirmation; pay via Cash or UPI (9108652610) when collecting. Size exchange 1 time only; no returns.",
@@ -644,15 +709,29 @@
       });
       $("#products").innerHTML = list.length ? list.map(p => {
         const info = p.i18n[lang];
-        const sizeLine = p.category === "Men" && Array.isArray(p.sizes)
-          ? `<div class="sizes-note">Sizes: ${p.sizes.join(", ")}</div>`
+        const markedSize = markedSizeByProduct[p.id] || "";
+        const artBadge = p.articleNo && p.articleNo !== "NA"
+          ? `<div class="art-line">Art No: ${p.articleNo}${p.brand ? ` · ${p.brand}` : ""}</div>`
+          : "";
+        const sizePickerHtml = Array.isArray(p.sizes) && p.sizes.length
+          ? `<div class="size-picker" data-pid="${p.id}">
+               <span class="size-lbl">Tap size to mark ✓:</span>
+               <div class="size-chips">
+                 ${p.sizes.map(s => {
+                   const sv = String(s);
+                   const isMarked = sv === markedSize;
+                   return `<button type="button" class="size-chip ${isMarked ? "selected" : ""}" data-pid="${p.id}" data-size="${sv}">${sv}${isMarked ? " ✓" : ""}</button>`;
+                 }).join("")}
+               </div>
+             </div>`
           : "";
         return `<article class="product">
           <div class="visual">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
           <div class="details">
             <div class="meta">${t.cats[p.category]}${p.type ? ` · ${p.type}` : ""}</div>
             <h3>${info.name}</h3>
-            ${sizeLine}
+            ${artBadge}
+            ${sizePickerHtml}
             <div class="price-wrap">
               <div class="price-line">
                 <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
@@ -666,6 +745,20 @@
       }).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">${t.noMatch}</div>`;
 
       attachImageFallbacks();
+
+      document.querySelectorAll(".size-chip").forEach(chip => {
+        chip.onclick = () => {
+          const pid = +chip.dataset.pid;
+          const sz = chip.dataset.size;
+          if (markedSizeByProduct[pid] === sz) {
+            delete markedSizeByProduct[pid];
+          } else {
+            markedSizeByProduct[pid] = sz;
+          }
+          renderProducts();
+        };
+      });
+
       document.querySelectorAll(".order").forEach(b => b.onclick = () => openOrder(+b.dataset.id));
     }
 
@@ -715,20 +808,29 @@
     function openOrder(id) {
       selected = products.find(p => p.id === id);
       const info = selected.i18n[lang], t = i18n[lang];
-      $("#modalProduct").textContent = `${info.name} · ${t.offerPrefix}${selected.price} (${t.mrpPrefix}${selected.mrp})`;
+      const artText = selected.articleNo && selected.articleNo !== "NA" ? ` · Art No: ${selected.articleNo}` : "";
+      $("#modalProduct").textContent = `${info.name}${artText} · ${t.offerPrefix}${selected.price} (${t.mrpPrefix}${selected.mrp})`;
       $("#custQty").value = 1;
 
       const sizeSelect = $("#custSize");
       const sizeInput = $("#custSizeInput");
-      if (selected.category === "Men" && Array.isArray(selected.sizes) && selected.sizes.length) {
-        sizeSelect.innerHTML = selected.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
-        sizeSelect.value = selected.sizes.includes(8) || selected.sizes.includes("8") ? "8" : String(selected.sizes[0]);
+      if (Array.isArray(selected.sizes) && selected.sizes.length) {
+        sizeSelect.innerHTML =
+          `<option value="">-- Select size --</option>` +
+          selected.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
+        const marked = markedSizeByProduct[selected.id] || "";
+        sizeSelect.value = marked;
+        sizeSelect.onchange = () => {
+          if (sizeSelect.value) markedSizeByProduct[selected.id] = sizeSelect.value;
+          else delete markedSizeByProduct[selected.id];
+          renderProducts();
+        };
         sizeSelect.style.display = "block";
         sizeInput.style.display = "none";
       } else {
         sizeSelect.style.display = "none";
         sizeInput.style.display = "block";
-        sizeInput.value = "";
+        sizeInput.value = markedSizeByProduct[selected.id] || "";
       }
 
       $("#modalBack").classList.add("show");
@@ -741,14 +843,32 @@
       if (!selected) return;
       const t = i18n[lang], info = selected.i18n[lang];
       const name = $("#custName").value.trim();
-      const useSelect = selected.category === "Men" && Array.isArray(selected.sizes) && selected.sizes.length;
+      const useSelect = Array.isArray(selected.sizes) && selected.sizes.length;
       const size = (useSelect ? $("#custSize").value : $("#custSizeInput").value).trim();
       const qty = Math.max(1, parseInt($("#custQty").value) || 1), note = $("#custNote").value.trim();
       if (!name || !size) { alert(t.alertMissing); return; }
+      markedSizeByProduct[selected.id] = size;
       orderCount += qty;
       $("#cartCount").textContent = orderCount;
       const total = selected.price * qty;
-      const msg = `Hello Ravi Footwear (Hangal)! Please pack this item for me to pay & collect.%0A%0AProduct: ${encodeURIComponent(info.name)} (${selected.category})%0AOffer Price: ₹${selected.price} (MRP ₹${selected.mrp})%0ASize: ${encodeURIComponent(size)}%0AQty: ${qty}%0AEstimated Total: ₹${total}%0ACustomer: ${encodeURIComponent(name)}%0ANote: ${encodeURIComponent(note || "None")}%0A%0APayment: Cash / UPI (9108652610). Note: 1-time size exchange only, no returns.`;
+      const brandLabel = selected.brand ? `${selected.brand}` : "Not specified";
+      const artLabel = selected.articleNo && selected.articleNo !== "NA" ? selected.articleNo : "Not specified";
+      const lines = [
+        "Hello Ravi Footwear (Hangal)! Please pack this item for me to pay & collect.",
+        "",
+        `Brand: ${brandLabel}`,
+        `Article No: ${artLabel}`,
+        `Product: ${info.name} (${selected.category})`,
+        `Size: ${size} ✓`,
+        `Qty: ${qty}`,
+        `Offer Price: ₹${selected.price} (MRP ₹${selected.mrp})`,
+        `Estimated Total: ₹${total}`,
+        `Customer: ${name}`,
+        `Note: ${note || "None"}`,
+        "",
+        "Payment: Cash / UPI (9108652610). Note: 1-time size exchange only, no returns."
+      ];
+      const msg = encodeURIComponent(lines.join("\n"));
       window.open(`https://wa.me/${SHOP_PHONE}?text=${msg}`, "_blank", "noopener");
       closeOrder();
     }
