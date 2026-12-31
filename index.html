@@ -156,7 +156,25 @@
       gap:10px;
       font-size:12px;
     }
+    .brands-top{
+      width:100%;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
     .brands-bar .lbl{font-weight:800;color:var(--ink)}
+    .brand-clear{
+      border:1px solid #cbd5e1;
+      background:#fff;
+      color:var(--ink);
+      border-radius:999px;
+      padding:4px 11px;
+      font-size:11px;
+      font-weight:800;
+    }
+    .brand-clear:hover{border-color:var(--ink)}
     .brands-rows{width:100%;display:flex;flex-direction:column;gap:8px}
     .brands-row{display:grid;gap:8px;width:100%}
     .brands-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -166,6 +184,12 @@
       width:100%;min-height:42px;padding:6px 10px 5px;gap:2px;border-radius:8px;
       border:1px solid #111;background:#111;color:#fff;font-style:italic;
       font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.1;white-space:nowrap;
+      transition:transform .14s,box-shadow .14s,outline-color .14s;
+    }
+    .b-badge:hover{transform:translateY(-1px)}
+    .b-badge.active-brand{
+      outline:3px solid var(--accent);
+      box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,131,79,.28);
     }
     .b-badge::after{
       content:"";width:68%;height:3px;border-radius:999px;
@@ -181,6 +205,10 @@
       position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
       gap:2px;background:#111;color:#fff;border:1px solid #111;font-style:italic;
       padding:6px 16px 5px;border-radius:8px;font-weight:800;font-size:11.5px;min-height:38px;white-space:nowrap;
+    }
+    .b-tag.active-brand{
+      outline:3px solid var(--accent);
+      box-shadow:0 0 0 2px #fff,0 6px 16px rgba(22,131,79,.28);
     }
     .b-tag::after{
       content:"";width:72%;height:3px;border-radius:999px;
@@ -214,6 +242,15 @@
     .grid{
       display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
       gap:14px;padding-bottom:34px;
+    }
+    .empty-state{
+      grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 18px;
+      background:var(--soft);border:1px dashed #cbd5e1;border-radius:12px;
+    }
+    .empty-state strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+    .empty-state button{
+      margin-top:12px;border:0;background:var(--ink);color:#fff;
+      border-radius:7px;padding:8px 14px;font-size:12px;font-weight:700;
     }
     .product{
       background:#fff;border:1px solid var(--line);border-radius:11px;
@@ -365,20 +402,23 @@
 
   <main class="wrap">
     <section class="brands-bar" aria-label="Brands Available">
-      <span class="lbl" id="brandsLbl">Brands Available:</span>
+      <div class="brands-top">
+        <span class="lbl" id="brandsLbl">Brands Available (tap to filter):</span>
+        <button type="button" class="brand-clear" id="clearBrandBtn" style="display:none">Show All Brands ×</button>
+      </div>
       <div class="brands-rows">
         <div class="brands-row three">
-          <span class="b-badge walkmate">walkmate®</span>
-          <span class="b-badge walkaroo">Walkaroo®</span>
-          <span class="b-badge vkc">VKCpride</span>
+          <button type="button" class="b-badge walkmate" data-brand="Walkmate">walkmate®</button>
+          <button type="button" class="b-badge walkaroo" data-brand="Walkaroo">Walkaroo®</button>
+          <button type="button" class="b-badge vkc" data-brand="VKC Pride">VKCpride</button>
         </div>
         <div class="brands-row three">
-          <span class="b-badge paragon">Paragon®</span>
-          <span class="b-badge sparx">SPARX</span>
-          <span class="b-badge hytech">HYTECH</span>
+          <button type="button" class="b-badge paragon" data-brand="Paragon">Paragon®</button>
+          <button type="button" class="b-badge sparx" data-brand="SPARX" data-mode="slippers">SPARX</button>
+          <button type="button" class="b-badge hytech" data-brand="HYTECH">HYTECH</button>
         </div>
         <div class="brands-row one">
-          <span class="b-tag" id="moreBrands">&amp; More</span>
+          <button type="button" class="b-tag" id="moreBrands" data-brand="__OTHER__">&amp; More</button>
         </div>
       </div>
     </section>
@@ -453,9 +493,11 @@
       Kids: ["1", "2", "3", "4", "5"]
     };
 
+    const KNOWN_BRANDS = ["Walkmate", "Walkaroo", "VKC Pride", "Paragon", "SPARX", "HYTECH"];
+
     const products = [
       {
-        id: 1, category: "Men", brand: "Walkmate", articleNo: "506",
+        id: 1, category: "Men", brand: "Walkmate", articleNo: "506", type: "slide",
         price: 240, mrp: 289,
         file: "1000060398.webp",
         fallbackFiles: ["506-Black-Red-1.webp"],
@@ -463,7 +505,7 @@
         i18n: { en: { name: "Walkmate 506" } }
       },
       {
-        id: 2, category: "Men", brand: "Walkmate", articleNo: "1104 Beige",
+        id: 2, category: "Men", brand: "Walkmate", articleNo: "1104 Beige", type: "shoe",
         price: 270, mrp: 329,
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
         fallbackFiles: [],
@@ -471,7 +513,7 @@
         i18n: { en: { name: "Walkmate 1104 Beige" } }
       },
       {
-        id: 3, category: "Men", brand: "Walkmate", articleNo: "419",
+        id: 3, category: "Men", brand: "Walkmate", articleNo: "419", type: "sandal",
         price: 300, mrp: 375,
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
         fallbackFiles: [],
@@ -479,7 +521,7 @@
         i18n: { en: { name: "Walkmate 419" } }
       },
       {
-        id: 4, category: "Men", brand: "Walkmate", articleNo: "1018",
+        id: 4, category: "Men", brand: "Walkmate", articleNo: "1018", type: "sandal",
         price: 365, mrp: 489, priceLabel: "₹360–370", mrpLabel: "₹469–489",
         file: "1000060404.webp",
         fallbackFiles: ["IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp"],
@@ -487,7 +529,7 @@
         i18n: { en: { name: "Walkmate 1018" } }
       },
       {
-        id: 5, category: "Men", brand: "Walkmate", articleNo: "2205",
+        id: 5, category: "Men", brand: "Walkmate", articleNo: "2205", type: "sandal",
         price: 285, mrp: 355,
         file: "IMG_e9d098c0-de10-400f-bfd3-f325365e42c4.webp",
         fallbackFiles: [],
@@ -495,7 +537,7 @@
         i18n: { en: { name: "Walkmate 2205" } }
       },
       {
-        id: 6, category: "Women", brand: "Paragon", articleNo: "4",
+        id: 6, category: "Women", brand: "Paragon", articleNo: "4", type: "sandal",
         price: 349, mrp: 429,
         file: "4.webp",
         fallbackFiles: [],
@@ -503,7 +545,7 @@
         i18n: { en: { name: "Paragon 4" } }
       },
       {
-        id: 7, category: "Women", brand: "Walkmate", articleNo: "PL-2046",
+        id: 7, category: "Women", brand: "Walkmate", articleNo: "PL-2046", type: "slipper",
         price: 399, mrp: 479,
         file: "PL-2046-Pink.webp",
         fallbackFiles: [],
@@ -511,7 +553,7 @@
         i18n: { en: { name: "Walkmate PL-2046" } }
       },
       {
-        id: 8, category: "Women", brand: "Walkmate", articleNo: "PL-2027",
+        id: 8, category: "Women", brand: "Walkmate", articleNo: "PL-2027", type: "slipper",
         price: 399, mrp: 479,
         file: "PL-2027-BLUE.webp",
         fallbackFiles: [],
@@ -519,7 +561,7 @@
         i18n: { en: { name: "Walkmate PL-2027" } }
       },
       {
-        id: 9, category: "Women", brand: "Walkmate", articleNo: "PL-2044",
+        id: 9, category: "Women", brand: "Walkmate", articleNo: "PL-2044", type: "slipper",
         price: 399, mrp: 479,
         file: "PL-2044-Grey.webp",
         fallbackFiles: [],
@@ -527,7 +569,7 @@
         i18n: { en: { name: "Walkmate PL-2044" } }
       },
       {
-        id: 10, category: "Women", brand: "Walkmate", articleNo: "PL-2063",
+        id: 10, category: "Women", brand: "Walkmate", articleNo: "PL-2063", type: "slipper",
         price: 399, mrp: 479,
         file: "PL-2063-maroon.webp",
         fallbackFiles: [],
@@ -535,7 +577,7 @@
         i18n: { en: { name: "Walkmate PL-2063" } }
       },
       {
-        id: 11, category: "Women", brand: "Walkmate", articleNo: "PS-7040",
+        id: 11, category: "Women", brand: "Walkmate", articleNo: "PS-7040", type: "slipper",
         price: 399, mrp: 479,
         file: "PS-7040-BLUE.webp",
         fallbackFiles: [],
@@ -543,7 +585,7 @@
         i18n: { en: { name: "Walkmate PS-7040" } }
       },
       {
-        id: 12, category: "Women", brand: "Walkmate", articleNo: "PK-8515",
+        id: 12, category: "Women", brand: "Walkmate", articleNo: "PK-8515", type: "slipper",
         price: 399, mrp: 479,
         file: "PK-8515-grey.webp",
         fallbackFiles: [],
@@ -551,7 +593,7 @@
         i18n: { en: { name: "Walkmate PK-8515" } }
       },
       {
-        id: 13, category: "Men", brand: "Walkmate", articleNo: "617",
+        id: 13, category: "Men", brand: "Walkmate", articleNo: "617", type: "slide",
         price: 269, mrp: 329,
         file: "617-Black.webp",
         fallbackFiles: [],
@@ -559,7 +601,7 @@
         i18n: { en: { name: "Walkmate 617" } }
       },
       {
-        id: 14, category: "Women", brand: "Walkmate", articleNo: "2375",
+        id: 14, category: "Women", brand: "Walkmate", articleNo: "2375", type: "sandal",
         price: 399, mrp: 469,
         file: "2375-Purple.webp",
         fallbackFiles: [],
@@ -567,7 +609,7 @@
         i18n: { en: { name: "Walkmate 2375" } }
       },
       {
-        id: 15, category: "Kids", brand: "Walkmate", articleNo: "WK725",
+        id: 15, category: "Kids", brand: "Walkmate", articleNo: "WK725", type: "sandal",
         price: 379, mrp: 449,
         file: "WK725-BLUE-KIDS.jpg",
         fallbackFiles: [],
@@ -576,13 +618,12 @@
       }
     ];
 
-    // Stores only sizes explicitly tapped/marked with ✓ by the customer
     const markedSizeByProduct = {};
 
     const i18n = {
       en: {
         htmlLang:"en", brandTitle:"RAVI FOOTWEAR", headerLoc:"HANGAL HAVERI KARNATAKA - 581104", hdrWa:"WhatsApp: 9108652610",
-        orderLbl:"Pack & Pay Order", brandsLbl:"Brands Available:", moreBrands:"& More",
+        orderLbl:"Pack & Pay Order", brandsLbl:"Brands Available (tap to filter):", moreBrands:"& More",
         eyebrow:"MEN · WOMEN · KIDS", secTitle:"Footwear Catalogue",
         secSub:"Tap any image for a bigger view. Tap a size to mark ✓, then request packing on WhatsApp.",
         search:"Search footwear, brands, article no, men/women/kids...",
@@ -598,7 +639,7 @@
       }
     };
 
-    let activeCategory = "All", selected = null, lang = "en", orderCount = 0;
+    let activeCategory = "All", activeBrand = "", activeBrandMode = "", selected = null, lang = "en", orderCount = 0;
     const $ = s => document.querySelector(s);
 
     function escapeAttr(val) {
@@ -607,6 +648,11 @@
 
     function getSizesForCategory(category) {
       return CATEGORY_SIZES[category] || [];
+    }
+
+    function isSlipperItem(p) {
+      const t = (p.type || p.shape || "").toLowerCase();
+      return t === "slipper" || t === "slide" || t === "flipflop" || t === "chappal";
     }
 
     function shoeSvg(p) {
@@ -683,6 +729,32 @@
       $("#zoomStage").classList.remove("zoomed");
     }
 
+    function syncBrandUI() {
+      document.querySelectorAll("[data-brand]").forEach(btn => {
+        btn.classList.toggle("active-brand", Boolean(activeBrand) && btn.dataset.brand === activeBrand);
+      });
+      const clearBtn = $("#clearBrandBtn");
+      if (activeBrand) {
+        clearBtn.style.display = "inline-block";
+        clearBtn.textContent = activeBrand === "__OTHER__" ? "Other Brands ×" : `${activeBrand} ×`;
+      } else {
+        clearBtn.style.display = "none";
+      }
+    }
+
+    function selectBrand(brand, mode = "") {
+      if (activeBrand === brand) {
+        activeBrand = "";
+        activeBrandMode = "";
+      } else {
+        activeBrand = brand;
+        activeBrandMode = mode;
+      }
+      syncBrandUI();
+      renderProducts();
+      document.querySelector("#collection").scrollIntoView({ behavior: "smooth" });
+    }
+
     function renderFilters() {
       const t = i18n[lang];
       const cats = ["All", "Men", "Women", "Kids"];
@@ -695,13 +767,39 @@
     }
 
     function renderProducts() {
-      const q = $("#search").value.toLowerCase();
+      const q = $("#search").value.toLowerCase().trim();
       const t = i18n[lang];
       const list = products.filter(p => {
         const info = p.i18n[lang];
-        const hay = `${info.name} ${p.category} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]}`.toLowerCase();
-        return (activeCategory === "All" || p.category === activeCategory) && hay.includes(q);
+        const pBrand = (p.brand || "").toLowerCase();
+        const hay = `${info.name} ${p.category} ${p.brand || ""} ${p.articleNo || ""} ${p.type || ""} ${t.cats[p.category]}`.toLowerCase();
+
+        const catMatch = activeCategory === "All" || p.category === activeCategory;
+        const searchMatch = !q || hay.includes(q);
+
+        let brandMatch = true;
+        if (activeBrand === "__OTHER__") {
+          brandMatch = !KNOWN_BRANDS.some(b => b.toLowerCase() === pBrand);
+        } else if (activeBrand) {
+          brandMatch = pBrand === activeBrand.toLowerCase();
+          if (brandMatch && activeBrandMode === "slippers") {
+            brandMatch = isSlipperItem(p);
+          }
+        }
+
+        return catMatch && searchMatch && brandMatch;
       });
+
+      let emptyHeading = t.noMatch;
+      let emptySub = "Try clearing your search, category, or brand filter.";
+      if (!list.length && activeBrand === "SPARX") {
+        emptyHeading = "No Sparx slippers available right now.";
+        emptySub = "Tap “Show All Brands” to view Walkmate & Paragon stock.";
+      } else if (!list.length && activeBrand && activeBrand !== "__OTHER__") {
+        emptyHeading = `No ${activeBrand} footwear available right now.`;
+        emptySub = "Tap “Show All Brands” to browse all available stock.";
+      }
+
       $("#products").innerHTML = list.length ? list.map(p => {
         const info = p.i18n[lang];
         const sizes = getSizesForCategory(p.category);
@@ -740,9 +838,22 @@
             </div>
           </div>
         </article>`;
-      }).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">${t.noMatch}</div>`;
+      }).join("") : `<div class="empty-state"><strong>${emptyHeading}</strong><span>${emptySub}</span><br><button type="button" id="resetFiltersBtn">Show All Brands</button></div>`;
 
       attachImageFallbacks();
+
+      const resetBtn = $("#resetFiltersBtn");
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          activeBrand = "";
+          activeBrandMode = "";
+          activeCategory = "All";
+          $("#search").value = "";
+          syncBrandUI();
+          renderFilters();
+          renderProducts();
+        };
+      }
 
       document.querySelectorAll(".visual[data-zoom-id]").forEach(vis => {
         const pid = +vis.dataset.zoomId;
@@ -795,7 +906,6 @@
 
     function openOrder(id) {
       selected = products.find(p => p.id === id);
-      const t = i18n[lang];
       const artText = selected.articleNo && selected.articleNo !== "NA" ? ` · Art No: ${selected.articleNo}` : "";
       const offerText = selected.priceLabel || `₹${selected.price}`;
       const mrpText = selected.mrpLabel || `₹${selected.mrp}`;
@@ -867,6 +977,15 @@
       closeOrder();
     }
 
+    document.querySelectorAll("[data-brand]").forEach(btn => {
+      btn.onclick = () => selectBrand(btn.dataset.brand, btn.dataset.mode || "");
+    });
+    $("#clearBrandBtn").onclick = () => {
+      activeBrand = "";
+      activeBrandMode = "";
+      syncBrandUI();
+      renderProducts();
+    };
     document.querySelectorAll("[data-lang]").forEach(btn => btn.onclick = () => applyLang(btn.dataset.lang));
     $("#search").addEventListener("input", renderProducts);
     $("#zoomClose").onclick = closeZoom;
