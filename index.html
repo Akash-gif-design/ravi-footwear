@@ -162,25 +162,32 @@
     .brands-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
     .brands-row.one{grid-template-columns:minmax(0,auto);justify-content:flex-start}
     .b-badge{
-      display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:40px;
-      padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;
+      position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+      width:100%;min-height:42px;padding:6px 10px 5px;gap:2px;border-radius:8px;
+      border:1px solid #111;background:#111;color:#fff;font-style:italic;
       font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.1;white-space:nowrap;
     }
-    .b-badge.sparx{
-      position:relative;flex-direction:column;gap:2px;background:#111;color:#fff;
-      border-color:#111;font-style:italic;padding-bottom:5px;
-    }
-    .b-badge.sparx::after{
+    .b-badge::after{
       content:"";width:68%;height:3px;border-radius:999px;
       background:linear-gradient(90deg,#f04e00,#ff8a00);
     }
+    .b-badge.walkmate::after{background:linear-gradient(90deg,#00a843,#4ade80)}
+    .b-badge.walkaroo::after{background:linear-gradient(90deg,#0077ff,#38bdf8)}
+    .b-badge.vkc::after{background:linear-gradient(90deg,#e11d48,#fb7185)}
+    .b-badge.paragon::after{background:linear-gradient(90deg,#7c3aed,#c084fc)}
+    .b-badge.sparx::after{background:linear-gradient(90deg,#f04e00,#ff8a00)}
+    .b-badge.hytech::after{background:linear-gradient(90deg,#eab308,#fde047)}
     .b-tag{
-      background:#fff;border:1px solid var(--line);padding:0 14px;border-radius:999px;
-      font-weight:700;color:#29415e;font-size:11.5px;min-height:36px;
-      display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+      position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:2px;background:#111;color:#fff;border:1px solid #111;font-style:italic;
+      padding:6px 16px 5px;border-radius:8px;font-weight:800;font-size:11.5px;min-height:38px;white-space:nowrap;
+    }
+    .b-tag::after{
+      content:"";width:72%;height:3px;border-radius:999px;
+      background:linear-gradient(90deg,#ff00aa,#ff7a00);
     }
     @media(max-width:520px){
-      .b-badge{min-height:36px;padding:5px 6px;font-size:10.5px}
+      .b-badge{min-height:38px;padding:5px 6px;font-size:10.5px}
     }
 
     /* Catalogue */
@@ -222,25 +229,31 @@
       width:100%;height:100%;object-fit:contain;padding:10px;display:block;
     }
     .visual svg{width:86%;max-height:145px}
-    .details{padding:13px;display:flex;flex-direction:column;flex:1}
+    .details{padding:13px;display:flex;flex-direction:column;flex:1;min-width:0}
     .meta{font-size:11px;font-weight:800;color:#4a607a;font-style:italic}
-    .details h3{font-size:17px;font-weight:800;font-style:italic;margin:5px 0 4px}
-    .art-line{font-size:11px;font-weight:800;color:var(--ink);margin-bottom:6px}
+    .brand-line{font-size:14px;font-weight:800;color:var(--ink);margin:4px 0 2px}
+    .art-line{font-size:11px;font-weight:800;color:var(--ink);margin:0 0 6px}
 
-    /* Interactive size chips on each card (no pre-selected size) */
-    .size-picker{margin:4px 0 8px}
+    /* Interactive size chips on each card (single row on all screens including mobile) */
+    .size-picker{margin:4px 0 8px;min-width:0}
     .size-lbl{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
-    .size-chips{display:flex;flex-wrap:wrap;gap:5px}
+    .size-chips{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:4px;
+      width:100%;
+    }
     .size-chip{
       border:1px solid #cfd7e0;background:#f7f9fb;color:var(--ink);
-      border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:800;
-      line-height:1.2;transition:background .15s,color .15s,border-color .15s;
+      border-radius:6px;padding:4px 2px;font-size:11px;font-weight:800;
+      line-height:1.2;white-space:nowrap;text-align:center;min-width:0;
+      transition:background .15s,color .15s,border-color .15s;
     }
     .size-chip:hover{border-color:var(--ink)}
     .size-chip.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
 
     .price-wrap{margin-top:auto;padding-top:8px}
-    .price-line{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+    .price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:9px}
     .price{font-size:17px;font-weight:800;color:var(--ink)}
     .mrp{font-size:12px;color:#8a95a2;text-decoration:line-through}
     .save{font-size:11px;font-weight:700;color:var(--accent)}
@@ -249,36 +262,6 @@
       border-radius:7px;padding:10px;font-size:12px;font-weight:800;
     }
     .order:hover{background:var(--accent-dark)}
-
-    /* Shop Details, Payment, Policies & Map */
-    .shop-panel{border-top:1px solid var(--line);padding:32px 0 42px}
-    .panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-    .panel-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
-    .panel-card h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--ink)}
-    .panel-card ul{list-style:none;padding:0;margin:0;font-size:12.5px;line-height:1.85;color:#34465b}
-    .panel-card li strong{color:var(--ink)}
-    .map-box{
-      margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;
-      padding:18px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;
-    }
-    .map-frame{width:100%;height:230px;border:1px solid var(--line);border-radius:9px}
-    .map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-    .btn-map{
-      display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;
-      text-decoration:none;padding:10px 15px;border-radius:7px;font-size:12px;font-weight:700;
-      white-space:nowrap;flex-shrink:0;
-    }
-    .btn-wa{
-      display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;
-      text-decoration:none;padding:10px 15px;border-radius:7px;font-size:12px;font-weight:700;
-    }
-
-    /* Footer */
-    .footer,.footer .wrap,.footer .footrow,.footer p{background-color:#142b4b;color:#dce6f0}
-    .footer{padding:28px 0;text-align:center;border-top:1px solid rgba(255,255,255,.14)}
-    .footrow{display:flex;flex-direction:column;align-items:center;gap:10px}
-    .footer .brand{background-color:transparent;color:#fff;font-size:22px;font-weight:900;font-style:italic}
-    .footer a{color:#93c5fd;text-decoration:none}
 
     .wa-float{
       position:fixed;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;
@@ -303,18 +286,18 @@
     .cancel{background:#edf1f5;color:var(--ink)}
     .notice{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.5}
 
-    @media(max-width:900px){.panel-grid,.map-box{grid-template-columns:1fr}}
     @media(max-width:760px){
       .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
       .visual{height:142px}
       .brand-inner{padding:8px 16px}
-      .section-head .btn-map{width:100%;justify-content:center}
+      .size-chips{gap:3px}
+      .size-chip{padding:4px 1px;font-size:10px;border-radius:5px}
     }
     @media(max-width:440px){
-      .wrap{padding:0 12px}
-      .details{padding:10px}
-      .details h3{font-size:14px}
+      .wrap{padding:0 10px}
+      .details{padding:9px}
       .price{font-size:15px}
+      .size-chip{font-size:9.5px}
     }
   </style>
 </head>
@@ -353,14 +336,14 @@
       <span class="lbl" id="brandsLbl">Brands Available:</span>
       <div class="brands-rows">
         <div class="brands-row three">
-          <span class="b-badge">walkmate®</span>
-          <span class="b-badge">Walkaroo®</span>
-          <span class="b-badge">VKCpride</span>
+          <span class="b-badge walkmate">walkmate®</span>
+          <span class="b-badge walkaroo">Walkaroo®</span>
+          <span class="b-badge vkc">VKCpride</span>
         </div>
         <div class="brands-row three">
-          <span class="b-badge">Paragon®</span>
+          <span class="b-badge paragon">Paragon®</span>
           <span class="b-badge sparx">SPARX</span>
-          <span class="b-badge">HYTECH</span>
+          <span class="b-badge hytech">HYTECH</span>
         </div>
         <div class="brands-row one">
           <span class="b-tag" id="moreBrands">&amp; More</span>
@@ -371,11 +354,10 @@
     <section id="collection">
       <div class="section-head">
         <div>
-          <div class="eyebrow" id="eyebrow">MEN · WOMEN · KIDS · RETAIL</div>
+          <div class="eyebrow" id="eyebrow">MEN · WOMEN · KIDS</div>
           <h2 id="secTitle">Footwear Catalogue</h2>
           <p id="secSub">Tap a size to mark ✓ on it, then request packing on WhatsApp.</p>
         </div>
-        <a class="btn-map" href="#shop-details" id="shopInfoCta">Visit Shop &amp; Map ↓</a>
       </div>
 
       <div class="tools">
@@ -384,51 +366,7 @@
       </div>
       <div class="grid" id="products"></div>
     </section>
-
-    <section class="shop-panel" id="shop-details">
-      <div class="eyebrow" id="panelEyebrow">TRUSTED SINCE BEFORE 1975</div>
-      <h2 style="margin:3px 0 0;font-size:24px;font-weight:900;font-style:italic" id="panelTitle">Visit Ravi Footwear – Address &amp; Policies</h2>
-
-      <div class="panel-grid">
-        <div class="panel-card">
-          <h3 id="hBasic">1. Shop &amp; Contact Info</h3>
-          <ul id="listBasic"></ul>
-        </div>
-        <div class="panel-card">
-          <h3 id="hHours">2. Timings &amp; Payments</h3>
-          <ul id="listHours"></ul>
-        </div>
-        <div class="panel-card">
-          <h3 id="hPolicy">3. Packing, Exchange &amp; Returns</h3>
-          <ul id="listPolicy"></ul>
-        </div>
-      </div>
-
-      <div class="map-box">
-        <div>
-          <h3 style="margin:0 0 6px;font-size:17px" id="mapHeading">Visit Ravi Footwear in Hangal</h3>
-          <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6" id="mapDesc">
-            Hangal, Haveri District, Karnataka 581104. Tap below to open exact Google Maps navigation.
-          </p>
-          <div class="map-actions">
-            <a class="btn-map" href="https://maps.app.goo.gl/Mr1ERXo4aQb524cn6?g_st=ac" target="_blank" rel="noopener" id="btnMap">Open Google Maps ↗</a>
-            <a class="btn-wa" href="https://wa.me/919108652610" target="_blank" rel="noopener">
-              <svg width="14" height="14" aria-hidden="true"><use href="#icon-wa"/></svg>
-              <span id="btnWa">WhatsApp 9108652610</span>
-            </a>
-          </div>
-        </div>
-        <iframe class="map-frame" title="Ravi Footwear Hangal Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hangal,Haveri,Karnataka+581104&output=embed"></iframe>
-      </div>
-    </section>
   </main>
-
-  <footer class="footer">
-    <div class="wrap footrow">
-      <div class="brand" id="footerBrand">RAVI FOOTWEAR</div>
-      <p id="footerText"></p>
-    </div>
-  </footer>
 
   <a class="wa-float" href="https://wa.me/919108652610" target="_blank" rel="noopener">
     <svg width="16" height="16" aria-hidden="true"><use href="#icon-wa"/></svg>
@@ -467,209 +405,180 @@
     const SHOP_PHONE = "919108652610";
     const IMAGE_BASE = "./";
 
-    const MENS_SLIPPER_SIZES = ["6", "7", "8", "9", "10"];
-    const WOMENS_SLIPPER_SIZES = ["5", "6", "7", "8", "9"];
-    const KIDS_SLIPPER_SIZES = ["1", "2", "3", "4", "5"];
+    const CATEGORY_SIZES = {
+      Men: ["6", "7", "8", "9", "10"],
+      Women: ["5", "6", "7", "8", "9"],
+      Kids: ["1", "2", "3", "4", "5"]
+    };
 
     const products = [
       {
-        id: 1, category: "Men", type: "chappals", brand: "Walkmate", articleNo: "506",
-        sizes: MENS_SLIPPER_SIZES,
+        id: 1, category: "Men", brand: "Walkmate", articleNo: "506",
         price: 240, mrp: 289,
         file: "1000060398.webp",
         fallbackFiles: ["506-Black-Red-1.webp"],
-        tone: "#1a1a1a", sole: "#1c1c1e", upper: "#b91c1c", shape: "slide", style: "cross-strap-chappal",
-        i18n: { en: { name: "Walkmate 506 Black Red Chappals" } }
+        tone: "#1a1a1a", sole: "#1c1c1e", upper: "#b91c1c", shape: "slide",
+        i18n: { en: { name: "Walkmate 506" } }
       },
       {
-        id: 2, category: "Men", type: "shoes", brand: "Sparx", articleNo: "NA",
-        sizes: MENS_SLIPPER_SIZES,
+        id: 2, category: "Men", brand: "Sparx", articleNo: "NA",
         price: 899, mrp: 1099,
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
         fallbackFiles: [],
         tone: "#c7d0c8", sole: "#f8f5ed", upper: "#39443f", shape: "shoe",
-        i18n: { en: { name: "Urban Casual Sneakers" } }
+        i18n: { en: { name: "Sparx Sneakers" } }
       },
       {
-        id: 3, category: "Men", type: "sandals", brand: "Paragon", articleNo: "NA",
-        sizes: MENS_SLIPPER_SIZES,
+        id: 3, category: "Men", brand: "Paragon", articleNo: "NA",
         price: 549, mrp: 649,
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
         fallbackFiles: [],
         tone: "#d8c6ad", sole: "#f5eee2", upper: "#8b573e", shape: "sandal",
-        i18n: { en: { name: "Comfort Strap Sandals" } }
+        i18n: { en: { name: "Paragon Sandals" } }
       },
       {
-        id: 4, category: "Men", type: "covering-sandals", brand: "Walkmate", articleNo: "1018",
-        sizes: [6, 7, 8, 9, 10, 11, 12],
-        colors: ["Brown", "Tan"],
+        id: 4, category: "Men", brand: "Walkmate", articleNo: "1018",
         price: 469, mrp: 489,
         file: "1000060404.webp",
         fallbackFiles: ["IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp"],
-        tone: "#9a5b34", sole: "#2b2b2b", upper: "#232323", shape: "sandal", style: "covering-sandal",
-        i18n: { en: { name: "Walkmate Men's Brown & Tan Covering Sandals (Art No. 1018)" } }
+        tone: "#9a5b34", sole: "#2b2b2b", upper: "#232323", shape: "sandal",
+        i18n: { en: { name: "Walkmate 1018" } }
       },
       {
-        id: 5, category: "Men", type: "sandals", brand: "Walkmate", articleNo: "2205",
-        sizes: MENS_SLIPPER_SIZES,
+        id: 5, category: "Men", brand: "Walkmate", articleNo: "2205",
         price: 300, mrp: 355,
         file: "IMG_e9d098c0-de10-400f-bfd3-f325365e42c4.webp",
         fallbackFiles: [],
         tone: "#1a1a1a", sole: "#1f1f1f", upper: "#262626", shape: "sandal",
-        i18n: { en: { name: "Walkmate Men's Black Sandals (Art No. 2205)" } }
+        i18n: { en: { name: "Walkmate 2205" } }
       },
       {
-        id: 6, category: "Kids", type: "shoes", brand: "Hytech", articleNo: "NA",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 6, category: "Kids", brand: "Hytech", articleNo: "NA",
         price: 529, mrp: 629,
         file: "",
         fallbackFiles: [],
         tone: "#d9e5cf", sole: "#f5f9f0", upper: "#2f5d3a", shape: "shoe",
-        i18n: { en: { name: "Kids' School & Play Shoes" } }
+        i18n: { en: { name: "Hytech Kids" } }
       },
       {
-        id: 7, category: "Women", type: "slippers", brand: "Paragon", articleNo: "4",
-        sizes: WOMENS_SLIPPER_SIZES,
+        id: 7, category: "Women", brand: "Paragon", articleNo: "4",
         price: 349, mrp: 429,
         file: "4.webp",
         fallbackFiles: [],
         tone: "#e5d4dc", sole: "#faf6f8", upper: "#6d435a", shape: "sandal",
-        i18n: { en: { name: "Women's Daily Slippers (Art No. 4)" } }
+        i18n: { en: { name: "Paragon 4" } }
       },
       {
-        id: 8, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2046",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Pink"],
+        id: 8, category: "Women", brand: "Walkmate", articleNo: "PL-2046",
         price: 399, mrp: 479,
         file: "PL-2046-Pink.webp",
         fallbackFiles: [],
         tone: "#f3c6d4", sole: "#fff5f8", upper: "#d15b84", shape: "slide",
-        i18n: { en: { name: "Women's Pink Slippers (Art No. PL-2046)" } }
+        i18n: { en: { name: "Walkmate PL-2046" } }
       },
       {
-        id: 9, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2027",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Blue"],
+        id: 9, category: "Women", brand: "Walkmate", articleNo: "PL-2027",
         price: 399, mrp: 479,
         file: "PL-2027-BLUE.webp",
         fallbackFiles: [],
         tone: "#c7ddf5", sole: "#f2f7fc", upper: "#2563eb", shape: "slide",
-        i18n: { en: { name: "Women's Blue Slippers (Art No. PL-2027)" } }
+        i18n: { en: { name: "Walkmate PL-2027" } }
       },
       {
-        id: 10, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2044",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Grey"],
+        id: 10, category: "Women", brand: "Walkmate", articleNo: "PL-2044",
         price: 399, mrp: 479,
         file: "PL-2044-Grey.webp",
         fallbackFiles: [],
         tone: "#d6dbe0", sole: "#f5f7f9", upper: "#64748b", shape: "slide",
-        i18n: { en: { name: "Women's Grey Slippers (Art No. PL-2044)" } }
+        i18n: { en: { name: "Walkmate PL-2044" } }
       },
       {
-        id: 11, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PL-2063",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Maroon"],
+        id: 11, category: "Women", brand: "Walkmate", articleNo: "PL-2063",
         price: 399, mrp: 479,
         file: "PL-2063-maroon.webp",
         fallbackFiles: [],
         tone: "#c99aa6", sole: "#faf4f6", upper: "#7f1d1d", shape: "slide",
-        i18n: { en: { name: "Women's Maroon Slippers (Art No. PL-2063)" } }
+        i18n: { en: { name: "Walkmate PL-2063" } }
       },
       {
-        id: 12, category: "Kids", type: "slippers", brand: "Walkmate", articleNo: "617",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 12, category: "Kids", brand: "Walkmate", articleNo: "617",
         price: 249, mrp: 309,
         file: "1000060588.webp",
         fallbackFiles: [],
         tone: "#1a1a1a", sole: "#9ca3af", upper: "#b91c1c", shape: "slide",
-        i18n: { en: { name: "Kids' Black & Red Slides (Art No. 617)" } }
+        i18n: { en: { name: "Walkmate 617" } }
       },
       {
-        id: 13, category: "Kids", type: "sandals", brand: "Walkmate", articleNo: "WK72",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 13, category: "Kids", brand: "Walkmate", articleNo: "WK72",
         price: 379, mrp: 449,
         file: "1000060583.jpg",
         fallbackFiles: [],
         tone: "#1e3a8a", sole: "#cbd5e1", upper: "#1d4ed8", shape: "sandal",
-        i18n: { en: { name: "Kids' Navy Strap Sandals (Art No. WK72)" } }
+        i18n: { en: { name: "Walkmate WK72" } }
       },
       {
-        id: 14, category: "Kids", type: "sandals", brand: "Walkmate", articleNo: "2375",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 14, category: "Kids", brand: "Walkmate", articleNo: "2375",
         price: 399, mrp: 469,
         file: "1000060582.webp",
         fallbackFiles: [],
         tone: "#334155", sole: "#e2e8f0", upper: "#1e293b", shape: "sandal",
-        i18n: { en: { name: "Kids' Navy Buckle Sandals (Art No. 2375)" } }
+        i18n: { en: { name: "Walkmate 2375" } }
       },
       {
-        id: 15, category: "Kids", type: "sandals", brand: "Walkmate", articleNo: "NA",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 15, category: "Kids", brand: "Walkmate", articleNo: "NA",
         price: 369, mrp: 439,
         file: "1000060572.webp",
         fallbackFiles: [],
         tone: "#111827", sole: "#d1d5db", upper: "#2563eb", shape: "sandal",
-        i18n: { en: { name: "Kids' Black & Blue Velcro Sandals" } }
+        i18n: { en: { name: "Walkmate Kids" } }
       },
       {
-        id: 16, category: "Kids", type: "sandals", brand: "Walkmate", articleNo: "NA",
-        sizes: KIDS_SLIPPER_SIZES,
+        id: 16, category: "Kids", brand: "Walkmate", articleNo: "NA",
         price: 369, mrp: 439,
         file: "1000060571.webp",
         fallbackFiles: [],
         tone: "#4b5563", sole: "#e5e7eb", upper: "#65a30d", shape: "sandal",
-        i18n: { en: { name: "Kids' Grey & Lime Velcro Sandals" } }
+        i18n: { en: { name: "Walkmate Kids" } }
       },
       {
-        id: 17, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PS-7040",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Blue"],
+        id: 17, category: "Women", brand: "Walkmate", articleNo: "PS-7040",
         price: 399, mrp: 479,
         file: "PS-7040-BLUE.webp",
         fallbackFiles: [],
         tone: "#c7ddf5", sole: "#f2f7fc", upper: "#2563eb", shape: "slide",
-        i18n: { en: { name: "Women's Blue Slippers (Art No. PS-7040)" } }
+        i18n: { en: { name: "Walkmate PS-7040" } }
       },
       {
-        id: 18, category: "Women", type: "slippers", brand: "Walkmate", articleNo: "PK-8515",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Grey"],
+        id: 18, category: "Women", brand: "Walkmate", articleNo: "PK-8515",
         price: 399, mrp: 479,
         file: "PK-8515-grey.webp",
         fallbackFiles: [],
         tone: "#d6dbe0", sole: "#f5f7f9", upper: "#64748b", shape: "slide",
-        i18n: { en: { name: "Women's Grey Slippers (Art No. PK-8515)" } }
+        i18n: { en: { name: "Walkmate PK-8515" } }
       },
       {
-        id: 19, category: "Men", type: "chappals", brand: "Walkmate", articleNo: "617",
-        sizes: MENS_SLIPPER_SIZES,
-        colors: ["Black"],
+        id: 19, category: "Men", brand: "Walkmate", articleNo: "617",
         price: 269, mrp: 329,
         file: "617-Black.webp",
         fallbackFiles: [],
         tone: "#1a1a1a", sole: "#1c1c1e", upper: "#262626", shape: "slide",
-        i18n: { en: { name: "Men's Black Chappals (Art No. 617)" } }
+        i18n: { en: { name: "Walkmate 617" } }
       },
       {
-        id: 20, category: "Women", type: "sandals", brand: "Walkmate", articleNo: "2375",
-        sizes: WOMENS_SLIPPER_SIZES,
-        colors: ["Purple"],
+        id: 20, category: "Women", brand: "Walkmate", articleNo: "2375",
         price: 399, mrp: 469,
         file: "2375-Purple.webp",
         fallbackFiles: [],
         tone: "#d8c6e8", sole: "#f6f2fa", upper: "#6b21a8", shape: "sandal",
-        i18n: { en: { name: "Women's Purple Sandals (Art No. 2375)" } }
+        i18n: { en: { name: "Walkmate 2375" } }
       },
       {
-        id: 21, category: "Kids", type: "sandals", brand: "Walkmate", articleNo: "WK725",
-        sizes: KIDS_SLIPPER_SIZES,
-        colors: ["Blue"],
+        id: 21, category: "Kids", brand: "Walkmate", articleNo: "WK725",
         price: 379, mrp: 449,
         file: "WK725-BLUE-KIDS.jpg",
         fallbackFiles: [],
         tone: "#1e3a8a", sole: "#cbd5e1", upper: "#1d4ed8", shape: "sandal",
-        i18n: { en: { name: "Kids' Blue Sandals (Art No. WK725)" } }
+        i18n: { en: { name: "Walkmate WK725" } }
       }
     ];
 
@@ -680,42 +589,12 @@
       en: {
         htmlLang:"en", brandTitle:"RAVI FOOTWEAR", headerLoc:"HANGAL HAVERI KARNATAKA - 581104", hdrWa:"WhatsApp: 9108652610",
         orderLbl:"Pack & Pay Order", brandsLbl:"Brands Available:", moreBrands:"& More",
-        eyebrow:"MEN · WOMEN · KIDS · RETAIL", secTitle:"Footwear Catalogue",
+        eyebrow:"MEN · WOMEN · KIDS", secTitle:"Footwear Catalogue",
         secSub:"Tap a size to mark ✓ on it, then request packing on WhatsApp.",
-        shopInfoCta:"Visit Shop & Map ↓", search:"Search footwear, brands, article no, men/women/kids...",
+        search:"Search footwear, brands, article no, men/women/kids...",
         cats:{All:"All",Men:"Men",Women:"Women",Kids:"Kids"},
         savePrefix:"Save ₹", mrpPrefix:"MRP ₹", offerPrefix:"Offer ₹", orderBtn:"Request Packing ↗",
-        noMatch:"No matching footwear found.", panelEyebrow:"TRUSTED SINCE BEFORE 1975",
-        panelTitle:"Visit Ravi Footwear – Address & Policies", hBasic:"1. Shop & Contact Info",
-        basicList:[
-          '<strong>Shop:</strong> RAVI FOOTWEAR (Retail)',
-          '<strong>Owner:</strong> Ravi Satapati',
-          '<strong>Address:</strong> Ravi Footwear Hangal, Hangal, Haveri – 581104',
-          '<strong>Started:</strong> Before 1975',
-          '<strong>Phone / WhatsApp / UPI:</strong> <a href="tel:9108652610">9108652610</a>',
-          '<strong>Email:</strong> <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a>'
-        ],
-        hHours:"2. Timings & Payments",
-        hoursList:[
-          '<strong>Timings:</strong> 8:30 AM – 10:00 PM',
-          '<strong>Weekly Holiday:</strong> No holiday (Open all days)',
-          '<strong>Cash:</strong> Accepted',
-          '<strong>UPI (GPay / PhonePe):</strong> Accepted (9108652610)',
-          '<strong>Card Payment:</strong> Not available',
-          '<strong>Collections:</strong> Men’s, Women’s & Kids’'
-        ],
-        hPolicy:"3. Packing, Exchange & Returns",
-        policyList:[
-          '<strong>WhatsApp Ordering:</strong> Request via WhatsApp; we pack your product and you pay to receive it.',
-          '<strong>Exchange Policy:</strong> Yes — Size exchange <strong>1 time only</strong>.',
-          '<strong>Return Policy:</strong> No returns.',
-          '<strong>Prices & Offers:</strong> Shown on catalogue; final stock & discount confirmed by shop.'
-        ],
-        mapHeading:"Visit Ravi Footwear in Hangal",
-        mapDesc:"Hangal, Haveri District, Karnataka 581104. Tap below to open exact Google Maps navigation.",
-        btnMap:"Open Google Maps ↗", btnWa:"WhatsApp 9108652610", floatWa:"WhatsApp Pack Request ↗",
-        footerBrand:"RAVI FOOTWEAR",
-        footerHtml:(y)=>`Owner: Ravi Satapati · Est. Before 1975 · Retail Store<br>Hangal, Haveri, Karnataka 581104 · 8:30 AM – 10:00 PM (No Holiday)<br>WhatsApp / UPI: <a href="tel:9108652610">9108652610</a> · <a href="mailto:arsatapati@gmail.com">arsatapati@gmail.com</a><br>© ${y} RAVI FOOTWEAR`,
+        noMatch:"No matching footwear found.", floatWa:"WhatsApp Pack Request ↗",
         modalTitle:"Request Packing on WhatsApp", lblName:"Your name", phName:"Enter your name",
         lblSize:"Shoe / Foot size", phSize:"e.g. Kids 2", lblQty:"Quantity",
         lblNote:"Extra details (optional)", phNote:"Colour, brand preference, or question",
@@ -730,6 +609,10 @@
 
     function escapeAttr(val) {
       return String(val).replace(/"/g, "&quot;");
+    }
+
+    function getSizesForCategory(category) {
+      return CATEGORY_SIZES[category] || [];
     }
 
     function shoeSvg(p) {
@@ -801,23 +684,23 @@
       const t = i18n[lang];
       const list = products.filter(p => {
         const info = p.i18n[lang];
-        const hay = `${info.name} ${p.category} ${p.type || ""} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]}`.toLowerCase();
+        const hay = `${info.name} ${p.category} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]}`.toLowerCase();
         return (activeCategory === "All" || p.category === activeCategory) && hay.includes(q);
       });
       $("#products").innerHTML = list.length ? list.map(p => {
         const info = p.i18n[lang];
+        const sizes = getSizesForCategory(p.category);
         const markedSize = markedSizeByProduct[p.id] || "";
-        const artBadge = p.articleNo && p.articleNo !== "NA"
-          ? `<div class="art-line">Art No: ${p.articleNo}${p.brand ? ` · ${p.brand}` : ""}</div>`
-          : "";
-        const sizePickerHtml = Array.isArray(p.sizes) && p.sizes.length
+        const brandLine = `<div class="brand-line">${p.brand || "NA"}</div>`;
+        const artLine = `<div class="art-line">ART NO: ${p.articleNo && p.articleNo !== "NA" ? p.articleNo : "NA"}</div>`;
+        const sizePickerHtml = sizes.length
           ? `<div class="size-picker" data-pid="${p.id}">
                <span class="size-lbl">Tap size to mark ✓:</span>
                <div class="size-chips">
-                 ${p.sizes.map(s => {
+                 ${sizes.map(s => {
                    const sv = String(s);
                    const isMarked = sv === markedSize;
-                   return `<button type="button" class="size-chip ${isMarked ? "selected" : ""}" data-pid="${p.id}" data-size="${sv}">${sv}${isMarked ? " ✓" : ""}</button>`;
+                   return `<button type="button" class="size-chip ${isMarked ? "selected" : ""}" data-pid="${p.id}" data-size="${sv}">${sv}${isMarked ? "✓" : ""}</button>`;
                  }).join("")}
                </div>
              </div>`
@@ -825,9 +708,9 @@
         return `<article class="product">
           <div class="visual">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
           <div class="details">
-            <div class="meta">${t.cats[p.category]}${p.type ? ` · ${p.type}` : ""}</div>
-            <h3>${info.name}</h3>
-            ${artBadge}
+            <div class="meta">${t.cats[p.category]}</div>
+            ${brandLine}
+            ${artLine}
             ${sizePickerHtml}
             <div class="price-wrap">
               <div class="price-line">
@@ -874,22 +757,7 @@
       $("#secTitle").textContent = t.secTitle;
       $("#secSub").textContent = t.secSub;
       $("#search").placeholder = t.search;
-      $("#shopInfoCta").textContent = t.shopInfoCta;
-      $("#panelEyebrow").textContent = t.panelEyebrow;
-      $("#panelTitle").textContent = t.panelTitle;
-      $("#hBasic").textContent = t.hBasic;
-      $("#listBasic").innerHTML = t.basicList.map(li => `<li>${li}</li>`).join("");
-      $("#hHours").textContent = t.hHours;
-      $("#listHours").innerHTML = t.hoursList.map(li => `<li>${li}</li>`).join("");
-      $("#hPolicy").textContent = t.hPolicy;
-      $("#listPolicy").innerHTML = t.policyList.map(li => `<li>${li}</li>`).join("");
-      $("#mapHeading").textContent = t.mapHeading;
-      $("#mapDesc").textContent = t.mapDesc;
-      $("#btnMap").textContent = t.btnMap;
-      $("#btnWa").textContent = t.btnWa;
       $("#floatWa").textContent = t.floatWa;
-      $("#footerBrand").textContent = t.footerBrand;
-      $("#footerText").innerHTML = t.footerHtml(new Date().getFullYear());
       $("#modalTitle").textContent = t.modalTitle;
       $("#lblName").textContent = t.lblName; $("#custName").placeholder = t.phName;
       $("#lblSize").textContent = t.lblSize; $("#custSizeInput").placeholder = t.phSize;
@@ -909,12 +777,13 @@
       $("#modalProduct").textContent = `${info.name}${artText} · ${t.offerPrefix}${selected.price} (${t.mrpPrefix}${selected.mrp})`;
       $("#custQty").value = 1;
 
+      const sizes = getSizesForCategory(selected.category);
       const sizeSelect = $("#custSize");
       const sizeInput = $("#custSizeInput");
-      if (Array.isArray(selected.sizes) && selected.sizes.length) {
+      if (sizes.length) {
         sizeSelect.innerHTML =
           `<option value="">-- Select size --</option>` +
-          selected.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
+          sizes.map(s => `<option value="${s}">${s}</option>`).join("");
         const marked = markedSizeByProduct[selected.id] || "";
         sizeSelect.value = marked;
         sizeSelect.onchange = () => {
@@ -940,7 +809,8 @@
       if (!selected) return;
       const t = i18n[lang], info = selected.i18n[lang];
       const name = $("#custName").value.trim();
-      const useSelect = Array.isArray(selected.sizes) && selected.sizes.length;
+      const sizes = getSizesForCategory(selected.category);
+      const useSelect = sizes.length > 0;
       const size = (useSelect ? $("#custSize").value : $("#custSizeInput").value).trim();
       const qty = Math.max(1, parseInt($("#custQty").value) || 1), note = $("#custNote").value.trim();
       if (!name || !size) { alert(t.alertMissing); return; }
