@@ -224,11 +224,12 @@
     .visual{
       height:175px;background:#fff;display:flex;align-items:center;justify-content:center;
       position:relative;border-bottom:1px solid #f1f4f7;overflow:hidden;
+      cursor:zoom-in;touch-action:manipulation;user-select:none;-webkit-user-select:none;
     }
     .visual img{
-      width:100%;height:100%;object-fit:contain;padding:10px;display:block;
+      width:100%;height:100%;object-fit:contain;padding:10px;display:block;pointer-events:none;
     }
-    .visual svg{width:86%;max-height:145px}
+    .visual svg{width:86%;max-height:145px;pointer-events:none}
     .details{padding:13px;display:flex;flex-direction:column;flex:1;min-width:0}
     .meta{font-size:11px;font-weight:800;color:#4a607a;font-style:italic}
     .brand-line{font-size:14px;font-weight:800;color:var(--ink);margin:4px 0 2px}
@@ -267,6 +268,37 @@
       position:fixed;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:7px;
       background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;
       padding:13px 18px;font-weight:700;font-size:12.5px;box-shadow:0 6px 22px rgba(0,0,0,.2);z-index:20;
+    }
+
+    /* Single-click image lightbox */
+    .zoom-back{
+      display:none;position:fixed;inset:0;background:rgba(10,20,34,.92);
+      z-index:40;align-items:center;justify-content:center;padding:18px;
+    }
+    .zoom-back.show{display:flex}
+    .zoom-box{
+      position:relative;width:min(820px,96vw);max-height:90vh;
+      background:#fff;border-radius:14px;padding:18px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+      box-shadow:0 18px 48px rgba(0,0,0,.45);
+    }
+    .zoom-stage{
+      width:100%;height:min(70vh,560px);display:flex;align-items:center;justify-content:center;
+      overflow:hidden;border-radius:10px;background:#f8fafc;
+    }
+    .zoom-stage img{
+      max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+      transition:transform .2s ease;cursor:zoom-in;touch-action:manipulation;
+    }
+    .zoom-stage svg{width:min(560px,88vw);max-height:100%}
+    .zoom-stage.zoomed img,.zoom-stage.zoomed svg{transform:scale(1.65);cursor:zoom-out}
+    .zoom-bar{
+      width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:12px;font-weight:700;color:var(--ink);
+    }
+    .zoom-close{
+      border:0;background:var(--ink);color:#fff;border-radius:8px;
+      padding:8px 14px;font-size:12px;font-weight:800;
     }
 
     /* Modal */
@@ -356,7 +388,7 @@
         <div>
           <div class="eyebrow" id="eyebrow">MEN · WOMEN · KIDS</div>
           <h2 id="secTitle">Footwear Catalogue</h2>
-          <p id="secSub">Tap a size to mark ✓ on it, then request packing on WhatsApp.</p>
+          <p id="secSub">Tap any image for a bigger view. Tap a size to mark ✓, then request packing on WhatsApp.</p>
         </div>
       </div>
 
@@ -372,6 +404,16 @@
     <svg width="16" height="16" aria-hidden="true"><use href="#icon-wa"/></svg>
     <span id="floatWa">WhatsApp Pack Request ↗</span>
   </a>
+
+  <div class="zoom-back" id="zoomBack" role="dialog" aria-modal="true" aria-label="Expanded Footwear Image">
+    <div class="zoom-box">
+      <div class="zoom-stage" id="zoomStage"></div>
+      <div class="zoom-bar">
+        <span id="zoomInfo">Tap image to zoom</span>
+        <button class="zoom-close" id="zoomClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
@@ -421,24 +463,24 @@
         i18n: { en: { name: "Walkmate 506" } }
       },
       {
-        id: 2, category: "Men", brand: "Walkmate", articleNo: "1104 𝐁𝐞𝐢𝐠𝐞",
+        id: 2, category: "Men", brand: "Walkmate", articleNo: "1104 Beige",
         price: 270, mrp: 329,
         file: "IMG_484c7439-dd6c-468a-b042-e304fbfc70a0.webp",
         fallbackFiles: [],
         tone: "#c7d0c8", sole: "#f8f5ed", upper: "#39443f", shape: "shoe",
-        i18n: { en: { name: "Sparx Sneakers" } }
+        i18n: { en: { name: "Walkmate 1104 Beige" } }
       },
       {
-        id: 3, category: "Men", brand: "Walkmate ", articleNo: "419",
+        id: 3, category: "Men", brand: "Walkmate", articleNo: "419",
         price: 300, mrp: 375,
         file: "IMG_6efd68f6-1d25-4a55-8fa6-b614e3a56061.webp",
         fallbackFiles: [],
         tone: "#d8c6ad", sole: "#f5eee2", upper: "#8b573e", shape: "sandal",
-        i18n: { en: { name: "Paragon Sandals" } }
+        i18n: { en: { name: "Walkmate 419" } }
       },
       {
         id: 4, category: "Men", brand: "Walkmate", articleNo: "1018",
-        price: 360 - 370, mrp: 469 - 489,
+        price: 365, mrp: 489, priceLabel: "₹360–370", mrpLabel: "₹469–489",
         file: "1000060404.webp",
         fallbackFiles: ["IMG_d23ae7a2-098a-4a8f-9cf8-0098a94f73d1.webp"],
         tone: "#9a5b34", sole: "#2b2b2b", upper: "#232323", shape: "sandal",
@@ -492,7 +534,6 @@
         tone: "#c99aa6", sole: "#faf4f6", upper: "#7f1d1d", shape: "slide",
         i18n: { en: { name: "Walkmate PL-2063" } }
       },
-      
       {
         id: 11, category: "Women", brand: "Walkmate", articleNo: "PS-7040",
         price: 399, mrp: 479,
@@ -502,7 +543,7 @@
         i18n: { en: { name: "Walkmate PS-7040" } }
       },
       {
-        id: 12,  category: "Women", brand: "Walkmate", articleNo: "PK-8515",
+        id: 12, category: "Women", brand: "Walkmate", articleNo: "PK-8515",
         price: 399, mrp: 479,
         file: "PK-8515-grey.webp",
         fallbackFiles: [],
@@ -543,7 +584,7 @@
         htmlLang:"en", brandTitle:"RAVI FOOTWEAR", headerLoc:"HANGAL HAVERI KARNATAKA - 581104", hdrWa:"WhatsApp: 9108652610",
         orderLbl:"Pack & Pay Order", brandsLbl:"Brands Available:", moreBrands:"& More",
         eyebrow:"MEN · WOMEN · KIDS", secTitle:"Footwear Catalogue",
-        secSub:"Tap a size to mark ✓ on it, then request packing on WhatsApp.",
+        secSub:"Tap any image for a bigger view. Tap a size to mark ✓, then request packing on WhatsApp.",
         search:"Search footwear, brands, article no, men/women/kids...",
         cats:{All:"All",Men:"Men",Women:"Women",Kids:"Kids"},
         savePrefix:"Save ₹", mrpPrefix:"MRP ₹", offerPrefix:"Offer ₹", orderBtn:"Request Packing ↗",
@@ -621,6 +662,27 @@
       });
     }
 
+    function openZoom(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+      const stage = $("#zoomStage");
+      stage.classList.remove("zoomed");
+      const img = document.querySelector(`.product .order[data-id="${productId}"]`)?.closest(".product")?.querySelector(".visual img");
+      if (img && img.src) {
+        stage.innerHTML = `<img src="${escapeAttr(img.src)}" alt="${escapeAttr(p.brand || "Footwear")}">`;
+      } else {
+        stage.innerHTML = shoeSvg(p);
+      }
+      const artPart = p.articleNo && p.articleNo !== "NA" ? ` · ART NO: ${p.articleNo}` : "";
+      $("#zoomInfo").textContent = `${p.brand || "Footwear"}${artPart} — Tap image to zoom`;
+      $("#zoomBack").classList.add("show");
+    }
+
+    function closeZoom() {
+      $("#zoomBack").classList.remove("show");
+      $("#zoomStage").classList.remove("zoomed");
+    }
+
     function renderFilters() {
       const t = i18n[lang];
       const cats = ["All", "Men", "Women", "Kids"];
@@ -646,6 +708,9 @@
         const markedSize = markedSizeByProduct[p.id] || "";
         const brandLine = `<div class="brand-line">${p.brand || "NA"}</div>`;
         const artLine = `<div class="art-line">ART NO: ${p.articleNo && p.articleNo !== "NA" ? p.articleNo : "NA"}</div>`;
+        const priceText = p.priceLabel || `₹${p.price.toLocaleString("en-IN")}`;
+        const mrpText = p.mrpLabel || `₹${p.mrp}`;
+        const saveText = p.priceLabel && p.mrpLabel ? "" : `${t.savePrefix}${p.mrp - p.price}`;
         const sizePickerHtml = sizes.length
           ? `<div class="size-picker" data-pid="${p.id}">
                <span class="size-lbl">Tap size to mark ✓:</span>
@@ -659,7 +724,7 @@
              </div>`
           : "";
         return `<article class="product">
-          <div class="visual">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
+          <div class="visual" data-zoom-id="${p.id}">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
           <div class="details">
             <div class="meta">${t.cats[p.category]}</div>
             ${brandLine}
@@ -667,9 +732,9 @@
             ${sizePickerHtml}
             <div class="price-wrap">
               <div class="price-line">
-                <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
-                <span class="mrp">₹${p.mrp}</span>
-                <span class="save">${t.savePrefix}${p.mrp - p.price}</span>
+                <span class="price">${priceText}</span>
+                <span class="mrp">${mrpText}</span>
+                ${saveText ? `<span class="save">${saveText}</span>` : ""}
               </div>
               <button class="order" data-id="${p.id}">${t.orderBtn}</button>
             </div>
@@ -678,6 +743,11 @@
       }).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">${t.noMatch}</div>`;
 
       attachImageFallbacks();
+
+      document.querySelectorAll(".visual[data-zoom-id]").forEach(vis => {
+        const pid = +vis.dataset.zoomId;
+        vis.addEventListener("click", () => openZoom(pid));
+      });
 
       document.querySelectorAll(".size-chip").forEach(chip => {
         chip.onclick = () => {
@@ -725,9 +795,11 @@
 
     function openOrder(id) {
       selected = products.find(p => p.id === id);
-      const info = selected.i18n[lang], t = i18n[lang];
+      const t = i18n[lang];
       const artText = selected.articleNo && selected.articleNo !== "NA" ? ` · Art No: ${selected.articleNo}` : "";
-      $("#modalProduct").textContent = `${info.name}${artText} · ${t.offerPrefix}${selected.price} (${t.mrpPrefix}${selected.mrp})`;
+      const offerText = selected.priceLabel || `₹${selected.price}`;
+      const mrpText = selected.mrpLabel || `₹${selected.mrp}`;
+      $("#modalProduct").textContent = `${selected.brand}${artText} · Offer ${offerText} (MRP ${mrpText})`;
       $("#custQty").value = 1;
 
       const sizes = getSizesForCategory(selected.category);
@@ -760,7 +832,7 @@
 
     function sendOrder() {
       if (!selected) return;
-      const t = i18n[lang], info = selected.i18n[lang];
+      const t = i18n[lang];
       const name = $("#custName").value.trim();
       const sizes = getSizesForCategory(selected.category);
       const useSelect = sizes.length > 0;
@@ -770,7 +842,9 @@
       markedSizeByProduct[selected.id] = size;
       orderCount += qty;
       $("#cartCount").textContent = orderCount;
-      const total = selected.price * qty;
+      const offerText = selected.priceLabel || `₹${selected.price}`;
+      const mrpText = selected.mrpLabel || `₹${selected.mrp}`;
+      const totalText = selected.priceLabel ? `${selected.priceLabel} × ${qty}` : `₹${selected.price * qty}`;
       const brandLabel = selected.brand ? `${selected.brand}` : "Not specified";
       const artLabel = selected.articleNo && selected.articleNo !== "NA" ? selected.articleNo : "Not specified";
       const lines = [
@@ -778,11 +852,11 @@
         "",
         `Brand: ${brandLabel}`,
         `Article No: ${artLabel}`,
-        `Product: ${info.name} (${selected.category})`,
+        `Category: ${selected.category}`,
         `Size: ${size} ✓`,
         `Qty: ${qty}`,
-        `Offer Price: ₹${selected.price} (MRP ₹${selected.mrp})`,
-        `Estimated Total: ₹${total}`,
+        `Offer Price: ${offerText} (MRP ${mrpText})`,
+        `Estimated Total: ${totalText}`,
         `Customer: ${name}`,
         `Note: ${note || "None"}`,
         "",
@@ -795,6 +869,9 @@
 
     document.querySelectorAll("[data-lang]").forEach(btn => btn.onclick = () => applyLang(btn.dataset.lang));
     $("#search").addEventListener("input", renderProducts);
+    $("#zoomClose").onclick = closeZoom;
+    $("#zoomBack").addEventListener("click", e => { if (e.target === $("#zoomBack")) closeZoom(); });
+    $("#zoomStage").addEventListener("click", () => $("#zoomStage").classList.toggle("zoomed"));
     $("#closeModal").onclick = closeOrder;
     $("#sendOrder").onclick = sendOrder;
     $("#modalBack").addEventListener("click", e => { if (e.target === $("#modalBack")) closeOrder(); });
