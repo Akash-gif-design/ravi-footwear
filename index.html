@@ -1,512 +1,497 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#142846">
-<title>Ravi Footwear | Hangal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Footwear — Hangal, Haveri, Karnataka</title>
+  <style>
+    :root {
+      --navy: #243b53;
+      --navy-dark: #1b2d40;
+      --gold: #d9a441;
+      --gold-hover: #c59232;
+      --bg: #f8f7f3;
+      --card: #ffffff;
+      --cream-btn: #f7f5ef;
+      --border: #e6e2d8;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --whatsapp: #1b7f3b;
+      --whatsapp-hover: #15662f;
+      --notice-bg: #f7eed6;
+      --notice-text: #7a5c1f;
+    }
 
-<style>
-:root {
-  --navy:#142846;
-  --blue:#263f62;
-  --gold:#d6a84f;
-  --light:#f5f6f8;
-  --white:#fff;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-body {
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:#222;
-}
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
 
-header {
-  background:var(--navy);
-  color:white;
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
+    /* Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
 
-.logo {
-  font-size:24px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-.logo span {color:var(--gold);}
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-header p {
-  font-size:12px;
-  color:#ddd;
-  margin-top:5px;
-}
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
 
-.cart {font-size:14px;}
+    .lang-btn {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-.hero {
-  background:linear-gradient(90deg,#142846,#344f70);
-  color:white;
-  text-align:center;
-  padding:55px 15px;
-}
+    .lang-btn:hover {
+      background: #eef2f6;
+    }
 
-.hero h1 {
-  font-size:32px;
-  margin-bottom:12px;
-}
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 52px 20px 56px;
+    }
 
-.hero p {color:#e3e8ef;font-size:15px;}
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
 
-.hero button {
-  margin-top:22px;
-  background:var(--gold);
-  border:none;
-  padding:13px 27px;
-  border-radius:5px;
-  font-weight:bold;
-  cursor:pointer;
-}
+    .hero p {
+      color: #d9e2ec;
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
 
-.container {
-  max-width:1200px;
-  margin:auto;
-  padding:30px 15px;
-}
+    .cta-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #1f2933;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 7px;
+      transition: background 0.15s ease;
+    }
 
-.heading {
-  text-align:center;
-  margin-bottom:25px;
-}
+    .cta-btn:hover {
+      background: var(--gold-hover);
+    }
 
-.heading h2 {
-  color:var(--navy);
-  font-size:25px;
-}
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 40px;
+    }
 
-.heading p {
-  color:#777;
-  font-size:13px;
-  margin-top:7px;
-}
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
 
-.categories {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
 
-.category {
-  background:white;
-  border-radius:10px;
-  overflow:hidden;
-  cursor:pointer;
-  box-shadow:0 3px 12px #00000010;
-  transition:.2s;
-  border:2px solid transparent;
-}
+    /* Categories */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
 
-.category:hover,.category.active {
-  border-color:var(--gold);
-  transform:translateY(-3px);
-}
+    .category-btn {
+      background: var(--cream-btn);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
 
-.category img {
-  width:100%;
-  height:150px;
-  object-fit:cover;
-}
+    .category-btn:hover,
+    .category-btn.active {
+      border-color: var(--navy);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(36, 59, 83, 0.08);
+    }
 
-.category h3 {
-  text-align:center;
-  padding:13px 5px;
-  color:var(--navy);
-  font-size:14px;
-}
+    .category-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
 
-.search-box {
-  max-width:500px;
-  margin:30px auto;
-}
+    .category-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-.search-box input {
-  width:100%;
-  padding:13px;
-  border:1px solid #ddd;
-  border-radius:6px;
-  outline:none;
-  font-size:15px;
-}
+    /* Products Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
 
-.products-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:30px 0 18px;
-  flex-wrap:wrap;
-  gap:10px;
-}
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
 
-.products-heading h2 {
-  color:var(--navy);
-  font-size:22px;
-}
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
 
-.products {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
-}
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
 
-.product {
-  background:white;
-  border-radius:9px;
-  overflow:hidden;
-  box-shadow:0 3px 12px #00000010;
-}
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-.product img {
-  width:100%;
-  height:175px;
-  object-fit:cover;
-}
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0 12px;
+    }
 
-.product-info {padding:13px;}
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      border-radius: 7px;
+      transition: background 0.15s ease;
+    }
 
-.product h3 {
-  color:var(--navy);
-  font-size:15px;
-  margin-bottom:8px;
-}
+    .wa-btn:hover {
+      background: var(--whatsapp-hover);
+    }
 
-.price {
-  color:#168044;
-  font-size:17px;
-  font-weight:bold;
-  margin-bottom:12px;
-}
+    /* Notice Banner */
+    .notice {
+      margin-top: 22px;
+      background: var(--notice-bg);
+      color: var(--notice-text);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      border: 1px solid #ead8a8;
+    }
 
-.order-btn {
-  display:block;
-  text-align:center;
-  background:#168044;
-  color:white;
-  padding:10px;
-  border-radius:5px;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.88rem;
+    }
 
-.empty {
-  grid-column:1/-1;
-  text-align:center;
-  padding:30px;
-  color:#777;
-}
+    footer .footer-brand {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
 
-/* SHOP FOOTER */
+    footer .footer-thanks {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
 
-footer {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:35px 15px;
-  margin-top:40px;
-}
-
-footer h2 {
-  color:var(--gold);
-  margin-bottom:10px;
-  font-size:25px;
-}
-
-footer p {
-  margin:9px 0;
-  font-size:14px;
-}
-
-.footer-info {
-  margin:20px auto;
-  line-height:1.8;
-}
-
-.footer-btn {
-  display:inline-block;
-  background:#25D366;
-  color:white;
-  padding:12px 22px;
-  margin:15px;
-  border-radius:6px;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-.footer-btn:hover {background:#1eae54;}
-
-footer .copyright {
-  font-size:12px;
-  margin-top:15px;
-  color:#ddd;
-}
-
-@media(max-width:700px) {
-  .categories {grid-template-columns:repeat(2,1fr);}
-  .products {grid-template-columns:repeat(2,1fr);gap:11px;}
-  .category img {height:125px;}
-  .product img {height:145px;}
-  .hero h1 {font-size:25px;}
-}
-
-@media(max-width:350px) {
-  .products {grid-template-columns:1fr;}
-}
-</style>
+    @media (min-width: 768px) {
+      .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .product-grid {
+        gap: 20px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div>
-    <div class="logo">RAVI <span>FOOTWEAR</span></div>
-    <p>HANGAL · STYLE FOR EVERY STEP</p>
-  </div>
-  <div class="cart">👟 Quality Footwear</div>
-</header>
-
-<section class="hero">
-  <h1>Find Your Perfect Slippers</h1>
-  <p>Comfort, Quality and Style for Everyone</p>
-  <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
-    SHOP NOW
-  </button>
-</section>
-
-<main class="container">
-
-  <div class="heading" id="categories">
-    <h2>Shop by Category</h2>
-    <p>Explore Our Slippers Collection</p>
-  </div>
-
-  <div class="categories">
-
-    <div class="category active" onclick="filterCategory('All',this)">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="All footwear">
-      <h3>ALL SLIPPERS</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Men',this)">
-      <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500" alt="Men footwear">
-      <h3>MEN'S SLIPPERS</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Women',this)">
-      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Women footwear">
-      <h3>WOMEN'S SLIPPERS</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Kids',this)">
-      <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500" alt="Kids footwear">
-      <h3>KIDS' SLIPPERS</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Daily',this)">
-      <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500" alt="Daily wear">
-      <h3>DAILY WEAR</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Premium',this)">
-      <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500" alt="Premium footwear">
-      <h3>PREMIUM SLIPPERS</h3>
-    </div>
-
-    <div class="category" onclick="filterCategory('Fancy',this)">
-      <img src="https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=500" alt="Fancy slippers">
-      <h3>FANCY SLIPPERS</h3>
-    </div>
-
-  </div>
-
-  <div class="search-box">
-    <input type="search" id="search"
-      placeholder="🔍 Search slippers..."
-      oninput="renderProducts()">
-  </div>
-
-  <div class="products-heading">
-    <h2 id="productTitle">All Slippers</h2>
-    <span id="productCount"></span>
-  </div>
-
-  <div class="products" id="products"></div>
-
-</main>
-
-<footer>
-  <h2>RAVI FOOTWEAR</h2>
-
-  <p>Walk with Confidence. Walk with Style.</p>
-
-  <div class="footer-info">
-    <p>📍 Hangal, Haveri, Karnataka</p>
-    <p>📞 +91 9108652610</p>
-    <p>🕒 Opening Hours: Contact Shop</p>
-  </div>
-
-  <a class="footer-btn"
-     href="https://wa.me/919108652610"
-     target="_blank">
-     Chat on WhatsApp
-  </a>
-
-  <p class="copyright">
-    © 2026 Ravi Footwear. All Rights Reserved.
-  </p>
-</footer>
-
-<script>
-
-// PRODUCT DETAILS
-// Add your actual products, photos and prices here.
-
-const products = [
-  {
-    name:"Men Casual Slippers",
-    category:"Men",
-    price:299,
-    image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500"
-  },
-  {
-    name:"Men Daily Wear",
-    category:"Daily",
-    price:199,
-    image:"https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500"
-  },
-  {
-    name:"Men Premium Slippers",
-    category:"Premium",
-    price:599,
-    image:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500"
-  },
-  {
-    name:"Women Fashion Slippers",
-    category:"Women",
-    price:399,
-    image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500"
-  },
-  {
-    name:"Women Fancy Slippers",
-    category:"Fancy",
-    price:499,
-    image:"https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=500"
-  },
-  {
-    name:"Kids Colorful Slippers",
-    category:"Kids",
-    price:199,
-    image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
-  },
-  {
-    name:"Kids Daily Wear",
-    category:"Kids",
-    price:249,
-    image:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=500"
-  }
-];
-
-// SHOP WHATSAPP NUMBER
-const whatsappNumber = "919108652610";
-
-let selectedCategory = "All";
-
-function filterCategory(category,element) {
-  selectedCategory = category;
-
-  document.querySelectorAll(".category").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  element.classList.add("active");
-
-  document.getElementById("productTitle").textContent =
-    category === "All" ? "All Slippers" : category + " Slippers";
-
-  renderProducts();
-
-  document.getElementById("products").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
-
-function renderProducts() {
-  const search = document.getElementById("search").value.toLowerCase();
-
-  const filtered = products.filter(product => {
-    const categoryMatch =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
-
-    const searchMatch =
-      product.name.toLowerCase().includes(search) ||
-      product.category.toLowerCase().includes(search);
-
-    return categoryMatch && searchMatch;
-  });
-
-  document.getElementById("productCount").textContent =
-    filtered.length + " Products";
-
-  const container = document.getElementById("products");
-
-  if(filtered.length === 0) {
-    container.innerHTML =
-      '<div class="empty">No products found.</div>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(product => {
-    const message = encodeURIComponent(
-      "Hello Ravi Footwear! I want to order " +
-      product.name + " for ₹" + product.price
-    );
-
-    return `
-      <div class="product">
-        <img src="${product.image}"
-             alt="${product.name}"
-             loading="lazy">
-
-        <div class="product-info">
-          <h3>${product.name}</h3>
-          <div class="price">₹${product.price}</div>
-
-          <a class="order-btn"
-             href="https://wa.me/${whatsappNumber}?text=${message}"
-             target="_blank">
-             ORDER ON WHATSAPP
-          </a>
-        </div>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">🥿 <span data-i18n="brandName">RAVI FOOTWEAR</span></div>
+        <div class="brand-sub" data-i18n="location">Hangal · Haveri · Karnataka</div>
       </div>
-    `;
-  }).join("");
-}
+      <button class="lang-btn" id="langToggle" type="button">ಕನ್ನಡ / English</button>
+    </div>
+  </header>
 
-renderProducts();
+  <section class="hero">
+    <h1 data-i18n="heroTitle">Walk with Style. Step with Comfort.</h1>
+    <p data-i18n="heroSub">Discover beautiful slippers for men, women and kids at Ravi Footwear, Hangal.</p>
+    <a href="#collection" class="cta-btn" data-i18n="cta">Explore Collection ↓</a>
+  </section>
 
-</script>
+  <main>
+    <h2 class="section-heading" data-i18n="catTitle">Shop by Category</h2>
+    <p class="section-sub" data-i18n="catSub">Choose the slippers you are looking for.</p>
 
+    <div class="category-grid" id="categoryGrid">
+      <button class="category-btn" data-category="men" type="button">
+        <span class="category-icon">👞</span>
+        <span class="category-label" data-i18n="catMen">Men's Slippers</span>
+      </button>
+      <button class="category-btn" data-category="women" type="button">
+        <span class="category-icon">🥿</span>
+        <span class="category-label" data-i18n="catWomen">Women's Slippers</span>
+      </button>
+      <button class="category-btn" data-category="kids" type="button">
+        <span class="category-icon">👟</span>
+        <span class="category-label" data-i18n="catKids">Kids' Slippers</span>
+      </button>
+      <button class="category-btn" data-category="daily" type="button">
+        <span class="category-icon">🩴</span>
+        <span class="category-label" data-i18n="catDaily">Daily-use Slippers</span>
+      </button>
+    </div>
+
+    <h2 class="section-heading" id="collection" data-i18n="colTitle">Our Slippers Collection</h2>
+    <p class="section-sub" data-i18n="colSub">Choose your favourite pair and order through WhatsApp.</p>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="notice" data-i18n="notice">
+      To order, tap the WhatsApp button on your chosen product. Please confirm size, colour, availability and final price with our shop.
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-brand">🥿 RAVI FOOTWEAR</div>
+    <div>Hangal, Haveri, Karnataka</div>
+    <div>Phone / WhatsApp: +91 9108652610</div>
+    <div class="footer-thanks" data-i18n="thanks">Thank you for shopping with us!</div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "919108652610";
+
+    const products = [
+      {
+        id: "men-1",
+        category: "men",
+        name: { en: "Men's Slippers", kn: "ಪುರುಷರ ಚಪ್ಪಲಿ" },
+        price: 249,
+        image: "https://via.placeholder.com/400x300/f8f7f3/243b53?text=Men's+Slippers"
+      },
+      {
+        id: "women-1",
+        category: "women",
+        name: { en: "Women's Slippers", kn: "ಮಹಿಳೆಯರ ಚಪ್ಪಲಿ" },
+        price: 280,
+        image: "https://via.placeholder.com/400x300/f8f7f3/243b53?text=Women's+Slippers"
+      },
+      {
+        id: "kids-1",
+        category: "kids",
+        name: { en: "Kids' Slippers", kn: "ಮಕ್ಕಳ ಚಪ್ಪಲಿ" },
+        price: 320,
+        image: "https://via.placeholder.com/400x300/f8f7f3/243b53?text=Kids'+Slippers"
+      },
+      {
+        id: "daily-1",
+        category: "daily",
+        name: { en: "Daily-use Slippers", kn: "ದೈನಂದಿನ ಚಪ್ಪಲಿ" },
+        price: 230,
+        image: "https://via.placeholder.com/400x300/f8f7f3/243b53?text=Daily-use+Slippers"
+      }
+    ];
+
+    const i18n = {
+      en: {
+        brandName: "RAVI FOOTWEAR",
+        location: "Hangal · Haveri · Karnataka",
+        heroTitle: "Walk with Style. Step with Comfort.",
+        heroSub: "Discover beautiful slippers for men, women and kids at Ravi Footwear, Hangal.",
+        cta: "Explore Collection ↓",
+        catTitle: "Shop by Category",
+        catSub: "Choose the slippers you are looking for.",
+        catMen: "Men's Slippers",
+        catWomen: "Women's Slippers",
+        catKids: "Kids' Slippers",
+        catDaily: "Daily-use Slippers",
+        colTitle: "Our Slippers Collection",
+        colSub: "Choose your favourite pair and order through WhatsApp.",
+        orderWa: "Order on WhatsApp",
+        notice: "To order, tap the WhatsApp button on your chosen product. Please confirm size, colour, availability and final price with our shop.",
+        thanks: "Thank you for shopping with us!"
+      },
+      kn: {
+        brandName: "ರವಿ ಫುಟ್‌ವೇರ್",
+        location: "ಹಾನಗಲ್ · ಹಾವೇರಿ · ಕರ್ನಾಟಕ",
+        heroTitle: "ಶೈಲಿಯೊಂದಿಗೆ ನಡೆಯಿರಿ. ಆರಾಮವನ್ನು ಅನುಭವಿಸಿ.",
+        heroSub: "ಹಾನಗಲ್‌ನ ರವಿ ಫುಟ್‌ವೇರ್‌ನಲ್ಲಿ ಪುರುಷರು, ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳ ಚಪ್ಪಲಿಗಳನ್ನು ನೋಡಿ.",
+        cta: "ಸಂಗ್ರಹ ನೋಡಿ ↓",
+        catTitle: "ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ",
+        catSub: "ನಿಮಗೆ ಬೇಕಾದ ಚಪ್ಪಲಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.",
+        catMen: "ಪುರುಷರ ಚಪ್ಪಲಿ",
+        catWomen: "ಮಹಿಳೆಯರ ಚಪ್ಪಲಿ",
+        catKids: "ಮಕ್ಕಳ ಚಪ್ಪಲಿ",
+        catDaily: "ದೈನಂದಿನ ಚಪ್ಪಲಿ",
+        colTitle: "ನಮ್ಮ ಚಪ್ಪಲಿ ಸಂಗ್ರಹ",
+        colSub: "ನಿಮ್ಮ ನೆಚ್ಚಿನ ಜೋಡಿಯನ್ನು ಆರಿಸಿ ಮತ್ತು WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಮಾಡಿ.",
+        orderWa: "WhatsApp ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ",
+        notice: "ಆರ್ಡರ್ ಮಾಡಲು ನಿಮ್ಮ ಆಯ್ಕೆಯ ಉತ್ಪನ್ನದ WhatsApp ಬಟನ್ ಒತ್ತಿ. ಗಾತ್ರ, ಬಣ್ಣ, ಲಭ್ಯತೆ ಮತ್ತು ಅಂತಿಮ ಬೆಲೆಯನ್ನು ದಯವಿಟ್ಟು ದೃಢಪಡಿಸಿ.",
+        thanks: "ನಮ್ಮೊಂದಿಗೆ ಶಾಪಿಂಗ್ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು!"
+      }
+    };
+
+    let currentLang = "en";
+    let activeCategory = "all";
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = activeCategory === "all"
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const name = item.name[currentLang];
+        const msg = encodeURIComponent(
+          `Hello Ravi Footwear, I would like to order: ${name} (₹${item.price}). Please confirm size, colour, and availability.`
+        );
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-img-wrap">
+                <img src="${item.image}" alt="${name}" loading="lazy" />
+              </div>
+              <div class="product-name">${name}</div>
+              <div class="product-price">₹${item.price}</div>
+            </div>
+            <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+              ${i18n[currentLang].orderWa}
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyLanguage() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+      renderProducts();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "kn" : "en";
+      applyLanguage();
+    });
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-category");
+        if (activeCategory === cat) {
+          activeCategory = "all";
+          btn.classList.remove("active");
+        } else {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          activeCategory = cat;
+          btn.classList.add("active");
+        }
+        renderProducts();
+        document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    applyLanguage();
+  </script>
 </body>
 </html>
