@@ -455,11 +455,12 @@
 
     const products = [
       {
-        id: 1, category: "Men", price: 240, mrp: 289,
+        id: 1, category: "Men", type: "chappals", brand: "Walkmate", articleNo: "506",
+        price: 240, mrp: 289,
         file: "506-Black-Red-1.webp",
-        tone: "#c7a77e", sole: "#f4eee2", upper: "#405747", shape: "slide",
+        tone: "#1a1a1a", sole: "#1c1c1e", upper: "#b91c1c", shape: "slide", style: "cross-strap-chappal",
         i18n: {
-          en: { name: "Classic Everyday Slides", desc: "Comfortable everyday footwear." }
+          en: { name: "Walkmate 506 Black Red Chappals", desc: "Everyday cross-strap chappals with a toe loop." }
         }
       },
       {
@@ -491,7 +492,7 @@
         file: "IMG_e9d098c0-de10-400f-bfd3-f325365e42c4.webp",
         tone: "#1a1a1a", sole: "#1f1f1f", upper: "#262626", shape: "sandal",
         i18n: {
-          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)"
+          en: { name: "Walkmate Men's Black Sandals (Art No. 2205)", desc: "Durable everyday black sandals." }
         }
       },
       {
@@ -570,8 +571,7 @@
     function productVisual(p, altText) {
       if (!p.file) return shoeSvg(p);
       const src = `${IMAGE_BASE}${encodeURIComponent(p.file)}`;
-      const fallback = shoeSvg(p).replace(/"/g, "&quot;");
-      return `<img src="${src}" alt="${escapeAttr(altText)}" loading="lazy" decoding="async" onerror="this.outerHTML=&quot;${fallback}&quot;">`;
+      return `<img src="${src}" alt="${escapeAttr(altText)}" loading="lazy" decoding="async" data-fallback="1">`;
     }
 
     function renderFilters() {
@@ -590,7 +590,7 @@
       const t = i18n[lang];
       const list = products.filter(p => {
         const info = p.i18n[lang];
-        const hay = `${info.name} ${p.category} ${t.cats[p.category]} ${info.desc}`.toLowerCase();
+        const hay = `${info.name} ${p.category} ${p.type || ""} ${p.brand || ""} ${p.articleNo || ""} ${t.cats[p.category]} ${info.desc}`.toLowerCase();
         return (activeCategory === "All" || p.category === activeCategory) && hay.includes(q);
       });
       $("#products").innerHTML = list.length ? list.map(p => {
@@ -598,7 +598,7 @@
         return `<article class="product">
           <div class="visual">${productVisual(p, `${info.name} - ${t.cats[p.category]}`)}</div>
           <div class="details">
-            <div class="meta">${t.cats[p.category]}</div>
+            <div class="meta">${t.cats[p.category]}${p.type ? ` · ${p.type}` : ""}</div>
             <h3>${info.name}</h3>
             <div class="desc">${info.desc}</div>
             <div class="price-wrap">
@@ -612,6 +612,17 @@
           </div>
         </article>`;
       }).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">${t.noMatch}</div>`;
+
+      document.querySelectorAll('#products img[data-fallback="1"]').forEach(img => {
+        const card = img.closest(".product");
+        const id = +card?.querySelector(".order")?.dataset.id;
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+        img.addEventListener("error", () => {
+          img.outerHTML = shoeSvg(p);
+        }, { once: true });
+      });
+
       document.querySelectorAll(".order").forEach(b => b.onclick = () => openOrder(+b.dataset.id));
     }
 
