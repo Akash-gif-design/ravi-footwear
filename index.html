@@ -39,15 +39,16 @@ button{cursor:pointer}
   color:#ffffff;
   border-bottom:1px solid rgba(255,255,255,.14);
   min-height:142px;
-  padding:20px 20px 18px;
+  padding:22px 16px 18px;
   box-shadow:0 2px 10px rgba(10,28,50,.12);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:12px;
-  overflow:hidden;
+  overflow:visible;
   position:relative;
+  width:100%;
 }
 .brand{
   display:flex;
@@ -55,36 +56,22 @@ button{cursor:pointer}
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:8px;
+  gap:9px;
   width:100%;
 }
 
-@property --rgb-angle{
-  syntax:"<angle>";
-  initial-value:0deg;
-  inherits:false;
-}
-
-/* Separate WHITE box fixed in the middle with moving RGB border */
+/* Mobile-safe animated RGB border frame (no mask clipping) */
 .brand-box{
   position:relative;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  background:#ffffff;
-  border-radius:12px;
-  padding:10px 26px;
-  box-shadow:0 6px 18px rgba(0,0,0,.22);
-  z-index:1;
-}
-.brand-box::before{
-  content:"";
-  position:absolute;
-  inset:-3px;
+  margin:0 auto;
+  max-width:100%;
   border-radius:14px;
   padding:3px;
-  background:conic-gradient(
-    from var(--rgb-angle),
+  background:linear-gradient(
+    90deg,
     #ff0000,
     #ff7a00,
     #ffe600,
@@ -94,27 +81,32 @@ button{cursor:pointer}
     #ff00aa,
     #ff0000
   );
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  mask-composite:exclude;
-  animation:rgbBorderSpin 2.8s linear infinite;
-  pointer-events:none;
+  background-size:300% 300%;
+  box-shadow:0 6px 18px rgba(0,0,0,.24);
+  animation:rgbFrameMove 3.2s linear infinite;
+}
+.brand-inner{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#ffffff;
+  border-radius:11px;
+  padding:9px 22px;
+  width:auto;
+  max-width:100%;
 }
 
 /* Moving RGB text inside the white box */
 .brand-rgb{
-  position:relative;
-  z-index:1;
   display:inline-block;
   text-align:center;
   white-space:nowrap;
   font-family:'Saira',Arial,sans-serif;
-  font-size:clamp(26px,5.6vw,42px);
+  font-size:clamp(22px,6.2vw,42px);
   font-weight:900;
   font-style:italic;
   letter-spacing:.03em;
-  line-height:1.05;
+  line-height:1.08;
   background-image:linear-gradient(
     90deg,
     #ff0000,
@@ -197,40 +189,103 @@ button{cursor:pointer}
 }
 
 @keyframes rgbFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
-@keyframes rgbBorderSpin{to{--rgb-angle:360deg}}
-@supports not (background:paint(something)){
-  @keyframes rgbBorderSpin{
-    0%{filter:hue-rotate(0deg)}
-    100%{filter:hue-rotate(360deg)}
-  }
+@keyframes rgbFrameMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-box::before,.brand-rgb{animation:none}
+  .brand-box,.brand-rgb{animation:none}
   .brand-rgb{color:#142b4b;-webkit-text-fill-color:#142b4b}
 }
 
-/* Brands strip */
+/* Brands strip: 3 brands row 1, 3 brands row 2, & More row 3 */
 .brands-bar{
   margin-top:18px;
-  padding:12px 16px;
+  padding:14px 16px;
   background:var(--soft);
   border:1px solid var(--line);
   border-radius:10px;
   display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
   font-size:12px;
 }
-.brands-bar .lbl{font-weight:800;color:var(--ink);margin-right:4px}
+.brands-bar .lbl{
+  font-weight:800;
+  color:var(--ink);
+}
+.brands-rows{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.brands-row{
+  display:grid;
+  gap:8px;
+  width:100%;
+}
+.brands-row.three{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.brands-row.one{
+  grid-template-columns:minmax(0,auto);
+  justify-content:flex-start;
+}
+.b-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:40px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.b-badge.sparx{
+  position:relative;
+  flex-direction:column;
+  gap:2px;
+  background:#111;
+  color:#fff;
+  border-color:#111;
+  font-style:italic;
+  padding-bottom:5px;
+}
+.b-badge.sparx::after{
+  content:"";
+  width:68%;
+  height:3px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#f04e00,#ff8a00);
+}
 .b-tag{
   background:#fff;
   border:1px solid var(--line);
-  padding:4px 10px;
+  padding:0 14px;
   border-radius:999px;
   font-weight:700;
   color:#29415e;
   font-size:11.5px;
+  min-height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+}
+@media(max-width:520px){
+  .b-badge{
+    min-height:36px;
+    padding:5px 6px;
+    font-size:10.5px;
+  }
 }
 
 /* Catalogue */
@@ -362,6 +417,7 @@ button{cursor:pointer}
   display:inline-flex;align-items:center;gap:6px;
   background:var(--ink);color:#fff;text-decoration:none;
   padding:10px 15px;border-radius:7px;font-size:12px;font-weight:700;
+  white-space:nowrap;flex-shrink:0;
 }
 .btn-wa{
   display:inline-flex;align-items:center;gap:6px;
@@ -416,6 +472,8 @@ button{cursor:pointer}
 @media(max-width:760px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .visual{height:142px}
+  .brand-inner{padding:8px 16px}
+  .section-head .btn-map{width:100%;justify-content:center}
 }
 @media(max-width:440px){
   .wrap{padding:0 12px}
@@ -436,7 +494,9 @@ button{cursor:pointer}
 <header class="wrap nav">
   <div class="brand">
     <div class="brand-box">
-      <span class="brand-rgb" id="brandTitle">RAVI FOOTWEAR</span>
+      <div class="brand-inner">
+        <span class="brand-rgb" id="brandTitle">RAVI FOOTWEAR</span>
+      </div>
     </div>
     <small id="headerLoc">HANGAL HAVERI KARNATAKA - 581104</small>
   </div>
@@ -457,15 +517,23 @@ button{cursor:pointer}
 </header>
 
 <main class="wrap">
-  <div class="brands-bar">
+  <div class="brands-bar" aria-label="Brands available">
     <span class="lbl" id="brandsLbl">Brands Available:</span>
-    <span class="b-tag">Walkmate</span>
-    <span class="b-tag">Walkroo</span>
-    <span class="b-tag">VKC</span>
-    <span class="b-tag">Paragon</span>
-    <span class="b-tag">Sparx</span>
-    <span class="b-tag">Hytech</span>
-    <span class="b-tag" id="moreBrands">&amp; More</span>
+    <div class="brands-rows">
+      <div class="brands-row three">
+        <span class="b-badge" style="background:#0b8747;color:#fff;border-color:#0b8747">walkmate®</span>
+        <span class="b-badge" style="background:#e6161c;color:#fff;border-color:#e6161c;font-style:italic">Walkaroo®</span>
+        <span class="b-badge" style="background:#fff;color:#111;border-color:#e6161c"><strong style="background:#e6161c;color:#fff;padding:2px 5px;border-radius:3px;margin-right:4px">VKC</strong>pride</span>
+      </div>
+      <div class="brands-row three">
+        <span class="b-badge" style="background:#fff;color:#d90b1c;border-color:#f3d2d5;font-style:italic;font-weight:900">Paragon®</span>
+        <span class="b-badge sparx">SPARX</span>
+        <span class="b-badge" style="background:#fff;color:#111;border-color:#dce2e8;font-style:italic"><span style="color:#d90b1c">HY</span>TECH</span>
+      </div>
+      <div class="brands-row one">
+        <span class="b-tag" id="moreBrands">&amp; More</span>
+      </div>
+    </div>
   </div>
 
   <section id="collection">
@@ -475,7 +543,7 @@ button{cursor:pointer}
         <h2 id="secTitle">Footwear Catalogue</h2>
         <p id="secSub">Message us on WhatsApp to reserve—we pack your pair and you pay &amp; collect.</p>
       </div>
-      <a class="btn-map" href="#shop-details" id="shopInfoCta">Shop Details &amp; Map ↓</a>
+      <a class="btn-map" href="#shop-details" id="shopInfoCta">Visit Shop &amp; Map ↓</a>
     </div>
 
     <div class="tools">
@@ -490,7 +558,7 @@ button{cursor:pointer}
     <div class="section-head">
       <div>
         <div class="eyebrow" id="panelEyebrow">TRUSTED SINCE BEFORE 1975</div>
-        <h2 id="panelTitle">Ravi Footwear – Shop Details &amp; Policies</h2>
+        <h2 id="panelTitle">Visit Ravi Footwear – Address &amp; Policies</h2>
       </div>
     </div>
 
@@ -578,9 +646,9 @@ const products = [
     id:1,category:"Men",price:399,mrp:499,
     tone:"#c7a77e",sole:"#f4eee2",upper:"#405747",shape:"slide",
     i18n:{
-      en:{name:"Classic Everyday Slides",desc:"Walkmate / VKC style slip-on comfort for daily wear."},
-      kn:{name:"ಕ್ಲಾಸಿಕ್ ಎವ್ರಿಡೇ ಸ್ಲೈಡ್ಸ್",desc:"ದೈನಂದಿನ ಬಳಕೆಗೆ ವಾಕ್‌ಮೇಟ್ / VKC ಶೈಲಿಯ ಆರಾಮದಾಯಕ ಚಪ್ಪಲಿ."},
-      hi:{name:"क्लासिक एवरीडे स्लाइड्स",desc:"रोज़ाना पहनने के लिए वॉकमेड / VKC स्टाइल आरामदायक स्लिप-ऑन।"}
+      en:{name:"Classic Everyday Slides",desc:"Walkmate / VKC Pride style slip-on comfort for daily wear."},
+      kn:{name:"ಕ್ಲಾಸಿಕ್ ಎವ್ರಿಡೇ ಸ್ಲೈಡ್ಸ್",desc:"ದೈನಂದಿನ ಬಳಕೆಗೆ ವಾಕ್‌ಮೇಟ್ / VKC ಪ್ರೈಡ್ ಶೈಲಿಯ ಆರಾಮದಾಯಕ ಚಪ್ಪಲಿ."},
+      hi:{name:"क्लासिक एवरीडे स्लाइड्स",desc:"रोज़ाना पहनने के लिए वॉकमेड / VKC प्राइड स्टाइल आरामदायक स्लिप-ऑन।"}
     }
   },
   {
@@ -596,8 +664,8 @@ const products = [
     id:3,category:"Men",price:549,mrp:649,
     tone:"#d8c6ad",sole:"#f5eee2",upper:"#8b573e",shape:"sandal",
     i18n:{
-      en:{name:"Comfort Strap Sandals",desc:"Paragon / Walkroo secure straps with relaxed fit."},
-      kn:{name:"ಕಂಫರ್ಟ್ ಸ್ಟ್ರ್ಯಾಪ್ ಸ್ಯಾಂಡಲ್ಸ್",desc:"ಪ್ಯಾರಾಗಾನ್ / ವಾಕ್‌ರೂ ಗಟ್ಟಿ ಸ್ಟ್ರ್ಯಾಪ್‌ಗಳೊಂದಿಗೆ ಆರಾಮದಾಯಕ ಫಿಟ್."},
+      en:{name:"Comfort Strap Sandals",desc:"Paragon / Walkaroo secure straps with relaxed fit."},
+      kn:{name:"ಕಂಫರ್ಟ್ ಸ್ಟ್ರ್ಯಾಪ್ ಸ್ಯಾಂಡಲ್ಸ್",desc:"ಪ್ಯಾರಾಗಾನ್ / ವಾಕರೂ ಗಟ್ಟಿ ಸ್ಟ್ರ್ಯಾಪ್‌ಗಳೊಂದಿಗೆ ಆರಾಮದಾಯಕ ಫಿಟ್."},
       hi:{name:"कम्फर्ट स्ट्रैप सैंडल्स",desc:"पैरागॉन / वॉकरू मजबूत स्ट्रैप और आरामदायक फिट।"}
     }
   },
@@ -642,6 +710,7 @@ const i18n = {
     eyebrow:"MEN · WOMEN · KIDS · RETAIL",
     secTitle:"Footwear Catalogue",
     secSub:"Message us on WhatsApp to reserve—we pack your pair and you pay & collect.",
+    shopInfoCta:"Visit Shop & Map ↓",
     search:"Search footwear, brands, men/women/kids...",
     cats:{All:"All",Men:"Men",Women:"Women",Kids:"Kids"},
     savePrefix:"Save ₹",
@@ -650,7 +719,7 @@ const i18n = {
     orderBtn:"Request Packing ↗",
     noMatch:"No matching footwear found.",
     panelEyebrow:"TRUSTED SINCE BEFORE 1975",
-    panelTitle:"Ravi Footwear – Shop Details & Policies",
+    panelTitle:"Visit Ravi Footwear – Address & Policies",
     hBasic:"1. Shop & Contact Info",
     basicList:[
       '<strong>Shop:</strong> RAVI FOOTWEAR (Retail)',
@@ -703,6 +772,7 @@ const i18n = {
     eyebrow:"ಪುರುಷರು · ಮಹಿಳೆಯರು · ಮಕ್ಕಳು · ರಿಟೇಲ್",
     secTitle:"ಫುಟ್‌ವೇರ್ ಸಂಗ್ರಹ",
     secSub:"ವಾಟ್ಸಾಪ್ ಮೂಲಕ ತಿಳಿಸಿ—ನಿಮ್ಮ ಜೋಡಿಯನ್ನು ಪ್ಯಾಕ್ ಮಾಡಿ ಇಡುತ್ತೇವೆ, ಪಾವತಿಸಿ ಪಡೆದುಕೊಳ್ಳಿ.",
+    shopInfoCta:"ಅಂಗಡಿ ವಿಳಾಸ ಮತ್ತು ಮ್ಯಾಪ್ ↓",
     search:"ಚಪ್ಪಲಿ, ಬೂಟು, ಬ್ರ್ಯಾಂಡ್ ಹುಡುಕಿ...",
     cats:{All:"ಎಲ್ಲಾ",Men:"ಪುರುಷರು",Women:"ಮಹಿಳೆಯರು",Kids:"ಮಕ್ಕಳು"},
     savePrefix:"ಉಳಿತಾಯ ₹",
@@ -711,7 +781,7 @@ const i18n = {
     orderBtn:"ಪ್ಯಾಕಿಂಗ್ ವಿನಂತಿ ↗",
     noMatch:"ಯಾವುದೇ ಫುಟ್‌ವೇರ್ ಕಂಡುಬಂದಿಲ್ಲ.",
     panelEyebrow:"1975ಕ್ಕಿಂತ ಮೊದಲು ಸ್ಥಾಪಿತ",
-    panelTitle:"ರವಿ ಫುಟ್‌ವೇರ್ – ಅಂಗಡಿ ವಿವರ ಮತ್ತು ನಿಯಮಗಳು",
+    panelTitle:"ರವಿ ಫುಟ್‌ವೇರ್ – ವಿಳಾಸ ಮತ್ತು ನಿಯಮಗಳು",
     hBasic:"1. ಅಂಗಡಿ ಮತ್ತು ಸಂಪರ್ಕ ಮಾಹಿತಿ",
     basicList:[
       '<strong>ಅಂಗಡಿ:</strong> ರವಿ ಫುಟ್‌ವೇರ್ (ರಿಟೇಲ್)',
@@ -764,6 +834,7 @@ const i18n = {
     eyebrow:"पुरुष · महिला · बच्चे · रिटेल",
     secTitle:"फुटवियर कैटलॉग",
     secSub:"व्हाट्सएप पर संदेश दें—हम आपकी जोड़ी पैक कर देंगे, भुगतान कर लें।",
+    shopInfoCta:"दुकान का पता और मैप ↓",
     search:"जूते, चप्पल, ब्रांड खोजें...",
     cats:{All:"सभी",Men:"पुरुष",Women:"महिला",Kids:"बच्चे"},
     savePrefix:"बचत ₹",
@@ -772,7 +843,7 @@ const i18n = {
     orderBtn:"पैकिंग अनुरोध ↗",
     noMatch:"कोई फुटवियर नहीं मिला।",
     panelEyebrow:"1975 से पहले स्थापित",
-    panelTitle:"रवि फुटवियर – दुकान विवरण और नियम",
+    panelTitle:"रवि फुटवियर – पता और नियम",
     hBasic:"1. दुकान और संपर्क जानकारी",
     basicList:[
       '<strong>दुकान:</strong> रवि फुटवियर (रिटेल)',
